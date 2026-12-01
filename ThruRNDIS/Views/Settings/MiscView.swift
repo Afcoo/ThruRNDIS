@@ -10,6 +10,7 @@ struct MiscView: View {
     @EnvironmentObject private var usbSession: USBSessionStore
     @EnvironmentObject private var networkRoute: NetworkRouteStore
     @EnvironmentObject private var portForwarding: PortForwardingStore
+    @State private var scriptOutputStatus: ScriptOutputStore.Status = .idle
 
     let openScriptOutput: () -> Void
 
@@ -85,6 +86,13 @@ struct MiscView: View {
                     }
                     .disabled(!canEditConnectionPostScript)
 
+                    LabeledContent("Status") {
+                        SettingsStatusLabel(
+                            title: scriptOutputStatus.title,
+                            appearance: scriptStatusAppearance
+                        )
+                    }
+
                     Button(action: openScriptOutput) {
                         Label("View Script Output…", systemImage: "terminal")
                     }
@@ -96,11 +104,21 @@ struct MiscView: View {
                 Text("The script runs on this Mac as your user using /bin/sh.")
             }
         }
+        .onReceive(store.scriptOutputStatusPublisher) { scriptOutputStatus = $0 }
         .onAppear { networkRoute.refresh() }
     }
 
     private var canEditConnectionPostScript: Bool {
         usbSession.attachedAccessoryID == nil && !networkRoute.isManagingNetwork
+    }
+
+    private var scriptStatusAppearance: SettingsStatusAppearance {
+        switch scriptOutputStatus {
+        case .idle, .stopped, .exited(0): .stopped
+        case .running: .active
+        case .stopping: .transitioning
+        case .failed, .exited: .failed
+        }
     }
 
     private var scriptEnabled: Binding<Bool> {

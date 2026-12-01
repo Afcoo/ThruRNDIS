@@ -65,6 +65,10 @@ final class TetheringStore: ObservableObject {
     let networkRoute: NetworkRouteStore
     let portForwarding: PortForwardingStore
 
+    var scriptOutputStatusPublisher: Published<ScriptOutputStore.Status>.Publisher {
+        connectionPostScripts.output.$status
+    }
+
     private let connectionPostScripts: ConnectionPostScriptService
     private let vmCoordinator: VMCoordinator
     private let usbCoordinator: USBAccessoryCoordinator
