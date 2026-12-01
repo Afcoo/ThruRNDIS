@@ -43,8 +43,22 @@ final class AppPreferencesStore: ObservableObject {
     @Published var connectionScriptTrigger: ConnectionScriptTrigger? {
         didSet {
             guard !isResettingPersistedValues else { return }
+            if connectionScriptTrigger == nil, let oldValue {
+                defaults.set(oldValue.rawValue, forKey: DefaultsKey.lastConnectionScriptTrigger)
+            }
             defaults.set(connectionScriptTrigger?.rawValue, forKey: DefaultsKey.connectionScriptTrigger)
         }
+    }
+
+    var isConnectionScriptEnabled: Bool {
+        get { connectionScriptTrigger != nil }
+        set { connectionScriptTrigger = newValue ? selectedConnectionScriptTrigger : nil }
+    }
+
+    var selectedConnectionScriptTrigger: ConnectionScriptTrigger {
+        if let connectionScriptTrigger { return connectionScriptTrigger }
+        return defaults.string(forKey: DefaultsKey.lastConnectionScriptTrigger)
+            .flatMap(ConnectionScriptTrigger.init(rawValue:)) ?? .usb
     }
 
     @Published var connectionScript: String {
@@ -160,6 +174,7 @@ final class AppPreferencesStore: ObservableObject {
 
         defaults.removeObject(forKey: DefaultsKey.suppressesADBWarnings)
         defaults.removeObject(forKey: DefaultsKey.connectionScriptTrigger)
+        defaults.removeObject(forKey: DefaultsKey.lastConnectionScriptTrigger)
         defaults.removeObject(forKey: DefaultsKey.connectionScript)
 
         isResettingPersistedValues = true
@@ -188,6 +203,7 @@ final class AppPreferencesStore: ObservableObject {
         static let usbAutoConnectIdentities = "USB.autoConnectIdentities.v1"
         static let suppressesADBWarnings = "USB.suppressesADBWarnings"
         static let connectionScriptTrigger = "ConnectionScript.trigger"
+        static let lastConnectionScriptTrigger = "ConnectionScript.lastTrigger"
         static let connectionScript = "NetworkRouting.postScript"
     }
 

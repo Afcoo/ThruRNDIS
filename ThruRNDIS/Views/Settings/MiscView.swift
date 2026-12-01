@@ -65,24 +65,23 @@ struct MiscView: View {
             }
 
             Section {
-                Toggle(
-                    "When a USB device is attached",
-                    isOn: scriptSelection(for: .usb)
-                )
-                .toggleStyle(.checkbox)
+                Toggle("Enable", isOn: scriptEnabled)
+                    .toggleStyle(.switch)
+                    .accessibilityLabel("Run Script After Connecting")
 
-                Toggle(
-                    "When Network Routing starts",
-                    isOn: scriptSelection(for: .routing)
-                )
-                .toggleStyle(.checkbox)
+                Picker("Trigger", selection: scriptTrigger) {
+                    Text("When a USB device is attached").tag(ConnectionScriptTrigger.usb)
+                    Text("When Network Routing starts").tag(ConnectionScriptTrigger.routing)
+                }
+                .pickerStyle(.menu)
+                .disabled(!appPreferences.isConnectionScriptEnabled)
 
-                if appPreferences.connectionScriptTrigger != nil {
+                if appPreferences.isConnectionScriptEnabled {
                     ShellScriptEditor(text: scriptText)
                         .frame(height: 90)
                 }
             } header: {
-                Text("Connection Script")
+                Text("Run Script After Connecting")
             } footer: {
                 Text("The script runs on this Mac as your user using /bin/sh.")
             }
@@ -95,26 +94,32 @@ struct MiscView: View {
         usbSession.attachedAccessoryID == nil && !networkRoute.isManagingNetwork
     }
 
-    private var scriptText: Binding<String> {
+    private var scriptEnabled: Binding<Bool> {
         Binding(
-            get: { appPreferences.connectionScript },
-            set: { text in
+            get: { appPreferences.isConnectionScriptEnabled },
+            set: { enabled in
                 guard canEditConnectionScript else { return }
-                appPreferences.connectionScript = text
+                appPreferences.isConnectionScriptEnabled = enabled
             }
         )
     }
 
-    private func scriptSelection(for trigger: ConnectionScriptTrigger) -> Binding<Bool> {
+    private var scriptTrigger: Binding<ConnectionScriptTrigger> {
         Binding(
-            get: { appPreferences.connectionScriptTrigger == trigger },
-            set: { isSelected in
-                guard canEditConnectionScript else { return }
-                if isSelected {
-                    appPreferences.connectionScriptTrigger = trigger
-                } else if appPreferences.connectionScriptTrigger == trigger {
-                    appPreferences.connectionScriptTrigger = nil
-                }
+            get: { appPreferences.selectedConnectionScriptTrigger },
+            set: { trigger in
+                guard canEditConnectionScript, appPreferences.isConnectionScriptEnabled else { return }
+                appPreferences.connectionScriptTrigger = trigger
+            }
+        )
+    }
+
+    private var scriptText: Binding<String> {
+        Binding(
+            get: { appPreferences.connectionScript },
+            set: { text in
+                guard canEditConnectionScript, appPreferences.isConnectionScriptEnabled else { return }
+                appPreferences.connectionScript = text
             }
         )
     }

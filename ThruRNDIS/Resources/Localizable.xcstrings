@@ -3375,12 +3375,22 @@
         }
       }
     },
-    "Connection Script" : {
+    "Run Script After Connecting" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "연결 스크립트"
+            "value" : "연결 후 스크립트 실행"
+          }
+        }
+      }
+    },
+    "Trigger" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실행 시점"
           }
         }
       }
@@ -3390,7 +3400,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USB Device가 Attach 되었을 때"
+            "value" : "디바이스가 Attach 되었을 때"
           }
         }
       }
@@ -3400,7 +3410,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Network Routing이 시작될 때"
+            "value" : "네트워크 라우팅이 시작될 때"
           }
         }
       }
