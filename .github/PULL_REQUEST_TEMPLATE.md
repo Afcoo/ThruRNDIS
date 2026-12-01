@@ -22,7 +22,7 @@
 
 ## User-facing impact
 
-<!-- Include screenshots for UI changes and note documentation or release-note impact. -->
+<!-- Attach UI screenshots directly to the PR using GitHub's file upload. Note any documentation or release-note impact. -->
 
 ## Security and architecture
 
