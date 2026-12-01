@@ -84,7 +84,7 @@ struct MiscView: View {
             } header: {
                 Text("Connection Script")
             } footer: {
-                Text("The script runs on this Mac as your user using /bin/sh. To edit these settings, disconnect the USB device from the VM and wait for Network Routing to stop.")
+                Text("The script runs on this Mac as your user using /bin/sh.")
             }
             .disabled(!canEditConnectionScript)
         }

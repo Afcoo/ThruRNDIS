@@ -3405,12 +3405,12 @@
         }
       }
     },
-    "The script runs on this Mac as your user using /bin/sh. To edit these settings, disconnect the USB device from the VM and wait for Network Routing to stop." : {
+    "The script runs on this Mac as your user using /bin/sh." : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "스크립트는 이 Mac에서 사용자 권한으로 /bin/sh를 통해 실행됩니다. 설정을 변경하려면 VM에서 USB 장치를 분리하고 네트워크 라우팅이 종료될 때까지 기다리세요."
+            "value" : "스크립트는 이 Mac에서 사용자 권한으로 /bin/sh를 통해 실행됩니다."
           }
         }
       }
