@@ -203,7 +203,7 @@ final class ConnectionPostScriptService {
         exec 3<&2 4>&0 2>&1
         kill -0 "-$$" || exit 125
         (
-            TERM=xterm-256color /bin/sh /dev/fd/3 4>&-
+            TERM=xterm-256color PAGER="${PAGER:-cat}" /bin/sh /dev/fd/3 4>&-
             printf '%03d' "$?" >&4
         ) </dev/null &
         exec 3<&- 4>&- 1>&- 2>&-
