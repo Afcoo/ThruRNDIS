@@ -14,7 +14,6 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         ), let image = NSImage(contentsOf: imageURL) else {
             return nil
         }
-        image.size = NSSize(width: 18, height: 18)
         image.isTemplate = true
         return image
     }()
@@ -24,6 +23,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     private let assetWorkflowCoordinator: VMAssetWorkflowCoordinator
     private let openSettings: () -> Void
     private let statusItem: NSStatusItem
+    private let statusDot = MenuBarStatusDotView()
     private let menu = NSMenu()
     private var cancellables: Set<AnyCancellable> = []
     private var combinedStatusItem: NSMenuItem?
@@ -59,6 +59,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.delegate = self
         menu.autoenablesItems = false
         statusItem.menu = menu
+        configureStatusButton()
         rebuildMenu()
 
         Publishers.MergeMany([
@@ -323,15 +324,31 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         stopNetworkItem?.isEnabled = networkRoute.canStop
     }
 
+    private func configureStatusButton() {
+        guard let button = statusItem.button else { return }
+        button.setAccessibilityLabel(String(localized: "ThruRNDIS status"))
+        guard let image = Self.statusBarImage else {
+            button.imagePosition = .noImage
+            return
+        }
+
+        // AppKit allocates less menu bar space for image-only buttons.
+        button.image = image
+        button.imagePosition = .imageOnly
+        statusDot.frame = button.bounds
+        statusDot.autoresizingMask = [.width, .height]
+        statusDot.setAccessibilityElement(false)
+        button.addSubview(statusDot)
+    }
+
     private func updateStatusButton(status: MenuBarCombinedStatus) {
         guard let button = statusItem.button else { return }
-        button.image = Self.statusBarImage
-        button.imagePosition = .imageLeading
-        button.imageHugsTitle = true
-        button.attributedTitle = Self.statusDotTitle(
-            color: statusColor(status.activity)
-        )
-        button.setAccessibilityLabel(String(localized: "ThruRNDIS status"))
+        let title = Self.statusDotTitle(color: statusColor(status.activity))
+        if Self.statusBarImage == nil {
+            button.attributedTitle = title
+        } else {
+            statusDot.title = title
+        }
         button.setAccessibilityValue(status.title)
         button.toolTip = "ThruRNDIS — \(status.title)"
     }
@@ -584,5 +601,27 @@ final class MenuBarController: NSObject, NSMenuDelegate {
 
     private static func shortDeviceTitle(_ accessory: USBAccessoryRecord) -> String {
         "\(accessory.usbIDText) ⋅ \(accessory.deviceName)"
+    }
+}
+
+private final class MenuBarStatusDotView: NSView {
+    var title = NSAttributedString() {
+        didSet { needsDisplay = true }
+    }
+
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        needsDisplay = true
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        // Match the gap and baseline of the native image-and-title layout.
+        let origin = NSPoint(
+            x: bounds.midX + 9,
+            y: bounds.midY - title.size().height / 2 - 2
+        )
+        title.draw(at: origin)
     }
 }
