@@ -31,7 +31,7 @@
 		9A0000000000000000000002 /* OnboardingWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000102 /* OnboardingWindowController.swift */; };
 		9A0000000000000000000003 /* USBAttachmentPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000103 /* USBAttachmentPrompt.swift */; };
 		9A0000000000000000000004 /* LaunchAtLoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000104 /* LaunchAtLoginService.swift */; };
-		5BF8601A24BC411E9D4C84D7 /* ConnectionScriptService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A10A627C9A4F3FB5B14B9F /* ConnectionScriptService.swift */; };
+		5BF8601A24BC411E9D4C84D7 /* ConnectionPostScriptService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A10A627C9A4F3FB5B14B9F /* ConnectionPostScriptService.swift */; };
 		9A0000000000000000000005 /* GeneralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000105 /* GeneralView.swift */; };
 		9A0000000000000000000006 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000106 /* OnboardingView.swift */; };
 		9A0000000000000000000007 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000107 /* SettingsWindowController.swift */; };
@@ -171,7 +171,7 @@
 		9A0000000000000000000102 /* OnboardingWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWindowController.swift; sourceTree = "<group>"; };
 		9A0000000000000000000103 /* USBAttachmentPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBAttachmentPrompt.swift; sourceTree = "<group>"; };
 		9A0000000000000000000104 /* LaunchAtLoginService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginService.swift; sourceTree = "<group>"; };
-		28A10A627C9A4F3FB5B14B9F /* ConnectionScriptService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionScriptService.swift; sourceTree = "<group>"; };
+		28A10A627C9A4F3FB5B14B9F /* ConnectionPostScriptService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionPostScriptService.swift; sourceTree = "<group>"; };
 		9A0000000000000000000105 /* GeneralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralView.swift; sourceTree = "<group>"; };
 		9A0000000000000000000106 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		9A0000000000000000000107 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
@@ -351,7 +351,7 @@
 				8B0000000000000000000105 /* USBAccessoryMonitor.swift */,
 				8B0000000000000000000107 /* VMConfigurationFactory.swift */,
 				9A0000000000000000000104 /* LaunchAtLoginService.swift */,
-				28A10A627C9A4F3FB5B14B9F /* ConnectionScriptService.swift */,
+				28A10A627C9A4F3FB5B14B9F /* ConnectionPostScriptService.swift */,
 				B10000000000000000000103 /* VMAssetReleaseService.swift */,
 				B10000000000000000000104 /* VMAssetDownloadService.swift */,
 				B10000000000000000000105 /* VMAssetInstallService.swift */,
@@ -649,7 +649,7 @@
 				9A0000000000000000000008 /* ConsoleWindowController.swift in Sources */,
 				9A0000000000000000000003 /* USBAttachmentPrompt.swift in Sources */,
 				9A0000000000000000000004 /* LaunchAtLoginService.swift in Sources */,
-				5BF8601A24BC411E9D4C84D7 /* ConnectionScriptService.swift in Sources */,
+				5BF8601A24BC411E9D4C84D7 /* ConnectionPostScriptService.swift in Sources */,
 				8B000000000000000000000B /* SettingsView.swift in Sources */,
 				9A0000000000000000000005 /* GeneralView.swift in Sources */,
 				9A0000000000000000000009 /* InfoView.swift in Sources */,

@@ -40,31 +40,31 @@ final class AppPreferencesStore: ObservableObject {
         }
     }
 
-    @Published var connectionScriptTrigger: ConnectionScriptTrigger? {
+    @Published var connectionPostScriptTrigger: ConnectionPostScriptTrigger? {
         didSet {
             guard !isResettingPersistedValues else { return }
-            if connectionScriptTrigger == nil, let oldValue {
-                defaults.set(oldValue.rawValue, forKey: DefaultsKey.lastConnectionScriptTrigger)
+            if connectionPostScriptTrigger == nil, let oldValue {
+                defaults.set(oldValue.rawValue, forKey: DefaultsKey.lastConnectionPostScriptTrigger)
             }
-            defaults.set(connectionScriptTrigger?.rawValue, forKey: DefaultsKey.connectionScriptTrigger)
+            defaults.set(connectionPostScriptTrigger?.rawValue, forKey: DefaultsKey.connectionPostScriptTrigger)
         }
     }
 
-    var isConnectionScriptEnabled: Bool {
-        get { connectionScriptTrigger != nil }
-        set { connectionScriptTrigger = newValue ? selectedConnectionScriptTrigger : nil }
+    var isConnectionPostScriptEnabled: Bool {
+        get { connectionPostScriptTrigger != nil }
+        set { connectionPostScriptTrigger = newValue ? selectedConnectionPostScriptTrigger : nil }
     }
 
-    var selectedConnectionScriptTrigger: ConnectionScriptTrigger {
-        if let connectionScriptTrigger { return connectionScriptTrigger }
-        return defaults.string(forKey: DefaultsKey.lastConnectionScriptTrigger)
-            .flatMap(ConnectionScriptTrigger.init(rawValue:)) ?? .usb
+    var selectedConnectionPostScriptTrigger: ConnectionPostScriptTrigger {
+        if let connectionPostScriptTrigger { return connectionPostScriptTrigger }
+        return defaults.string(forKey: DefaultsKey.lastConnectionPostScriptTrigger)
+            .flatMap(ConnectionPostScriptTrigger.init(rawValue:)) ?? .usb
     }
 
-    @Published var connectionScript: String {
+    @Published var connectionPostScript: String {
         didSet {
             guard !isResettingPersistedValues else { return }
-            defaults.set(connectionScript, forKey: DefaultsKey.connectionScript)
+            defaults.set(connectionPostScript, forKey: DefaultsKey.connectionPostScript)
         }
     }
 
@@ -84,8 +84,8 @@ final class AppPreferencesStore: ObservableObject {
     ) {
         self.launchAtLoginService = launchAtLoginService
         self.defaults = defaults
-        self.connectionScriptTrigger = Self.restoreConnectionScriptTrigger(from: defaults)
-        self.connectionScript = defaults.string(forKey: DefaultsKey.connectionScript) ?? ""
+        self.connectionPostScriptTrigger = Self.restoreConnectionPostScriptTrigger(from: defaults)
+        self.connectionPostScript = defaults.string(forKey: DefaultsKey.connectionPostScript) ?? ""
         self.suppressesADBWarnings = defaults.bool(forKey: DefaultsKey.suppressesADBWarnings)
         self.isDebugModeEnabled = defaults.bool(
             forKey: DefaultsKey.isDebugModeEnabled
@@ -173,13 +173,13 @@ final class AppPreferencesStore: ObservableObject {
         }
 
         defaults.removeObject(forKey: DefaultsKey.suppressesADBWarnings)
-        defaults.removeObject(forKey: DefaultsKey.connectionScriptTrigger)
-        defaults.removeObject(forKey: DefaultsKey.lastConnectionScriptTrigger)
-        defaults.removeObject(forKey: DefaultsKey.connectionScript)
+        defaults.removeObject(forKey: DefaultsKey.connectionPostScriptTrigger)
+        defaults.removeObject(forKey: DefaultsKey.lastConnectionPostScriptTrigger)
+        defaults.removeObject(forKey: DefaultsKey.connectionPostScript)
 
         isResettingPersistedValues = true
-        connectionScriptTrigger = nil
-        connectionScript = ""
+        connectionPostScriptTrigger = nil
+        connectionPostScript = ""
         suppressesADBWarnings = false
         isDebugModeEnabled = false
         shouldAskToAttachDetectedUSBDevices = true
@@ -202,24 +202,24 @@ final class AppPreferencesStore: ObservableObject {
         static let shouldAskToAttachDetectedUSBDevices = "USB.askToAttachDetectedDevices"
         static let usbAutoConnectIdentities = "USB.autoConnectIdentities.v1"
         static let suppressesADBWarnings = "USB.suppressesADBWarnings"
-        static let connectionScriptTrigger = "ConnectionScript.trigger"
-        static let lastConnectionScriptTrigger = "ConnectionScript.lastTrigger"
-        static let connectionScript = "NetworkRouting.postScript"
+        static let connectionPostScriptTrigger = "ConnectionScript.trigger"
+        static let lastConnectionPostScriptTrigger = "ConnectionScript.lastTrigger"
+        static let connectionPostScript = "NetworkRouting.postScript"
     }
 
-    private static func restoreConnectionScriptTrigger(from defaults: UserDefaults) -> ConnectionScriptTrigger? {
+    private static func restoreConnectionPostScriptTrigger(from defaults: UserDefaults) -> ConnectionPostScriptTrigger? {
         let usbKey = "USB.attachScriptEnabled"
         let routingKey = "NetworkRouting.postScriptEnabled"
         defer {
             defaults.removeObject(forKey: usbKey)
             defaults.removeObject(forKey: routingKey)
         }
-        if let saved = defaults.string(forKey: DefaultsKey.connectionScriptTrigger) {
-            return ConnectionScriptTrigger(rawValue: saved)
+        if let saved = defaults.string(forKey: DefaultsKey.connectionPostScriptTrigger) {
+            return ConnectionPostScriptTrigger(rawValue: saved)
         }
 
         // When both legacy triggers were enabled, retain the original post-routing behavior.
-        let trigger: ConnectionScriptTrigger
+        let trigger: ConnectionPostScriptTrigger
         if defaults.bool(forKey: routingKey) {
             trigger = .routing
         } else if defaults.bool(forKey: usbKey) {
@@ -227,7 +227,7 @@ final class AppPreferencesStore: ObservableObject {
         } else {
             return nil
         }
-        defaults.set(trigger.rawValue, forKey: DefaultsKey.connectionScriptTrigger)
+        defaults.set(trigger.rawValue, forKey: DefaultsKey.connectionPostScriptTrigger)
         return trigger
     }
 

@@ -81,10 +81,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     lazy var usbSession = USBSessionStore()
     lazy var vmConfiguration = VMConfigurationStore()
     lazy var appPreferences = AppPreferencesStore()
-    lazy var connectionScripts = ConnectionScriptService(preferences: appPreferences, eventLog: eventLog)
+    lazy var connectionPostScripts = ConnectionPostScriptService(preferences: appPreferences, eventLog: eventLog)
     lazy var networkRoute = NetworkRouteStore(
         eventLog: eventLog,
-        connectionScripts: connectionScripts
+        connectionPostScripts: connectionPostScripts
     )
     lazy var portForwarding = PortForwardingStore(eventLog: eventLog)
     lazy var store: TetheringStore = {
@@ -100,7 +100,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             vmConfiguration: vmConfiguration,
             appPreferences: appPreferences,
             networkRoute: networkRoute,
-            connectionScripts: connectionScripts,
+            connectionPostScripts: connectionPostScripts,
             portForwarding: portForwarding
         )
     }()

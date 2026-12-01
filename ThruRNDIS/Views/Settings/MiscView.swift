@@ -70,13 +70,13 @@ struct MiscView: View {
                     .accessibilityLabel("Run Script After Connecting")
 
                 Picker("Trigger", selection: scriptTrigger) {
-                    Text("When a USB device is attached").tag(ConnectionScriptTrigger.usb)
-                    Text("When Network Routing starts").tag(ConnectionScriptTrigger.routing)
+                    Text("When a USB device is attached").tag(ConnectionPostScriptTrigger.usb)
+                    Text("When Network Routing starts").tag(ConnectionPostScriptTrigger.routing)
                 }
                 .pickerStyle(.menu)
-                .disabled(!appPreferences.isConnectionScriptEnabled)
+                .disabled(!appPreferences.isConnectionPostScriptEnabled)
 
-                if appPreferences.isConnectionScriptEnabled {
+                if appPreferences.isConnectionPostScriptEnabled {
                     ShellScriptEditor(text: scriptText)
                         .frame(height: 90)
                 }
@@ -85,41 +85,41 @@ struct MiscView: View {
             } footer: {
                 Text("The script runs on this Mac as your user using /bin/sh.")
             }
-            .disabled(!canEditConnectionScript)
+            .disabled(!canEditConnectionPostScript)
         }
         .onAppear { networkRoute.refresh() }
     }
 
-    private var canEditConnectionScript: Bool {
+    private var canEditConnectionPostScript: Bool {
         usbSession.attachedAccessoryID == nil && !networkRoute.isManagingNetwork
     }
 
     private var scriptEnabled: Binding<Bool> {
         Binding(
-            get: { appPreferences.isConnectionScriptEnabled },
+            get: { appPreferences.isConnectionPostScriptEnabled },
             set: { enabled in
-                guard canEditConnectionScript else { return }
-                appPreferences.isConnectionScriptEnabled = enabled
+                guard canEditConnectionPostScript else { return }
+                appPreferences.isConnectionPostScriptEnabled = enabled
             }
         )
     }
 
-    private var scriptTrigger: Binding<ConnectionScriptTrigger> {
+    private var scriptTrigger: Binding<ConnectionPostScriptTrigger> {
         Binding(
-            get: { appPreferences.selectedConnectionScriptTrigger },
+            get: { appPreferences.selectedConnectionPostScriptTrigger },
             set: { trigger in
-                guard canEditConnectionScript, appPreferences.isConnectionScriptEnabled else { return }
-                appPreferences.connectionScriptTrigger = trigger
+                guard canEditConnectionPostScript, appPreferences.isConnectionPostScriptEnabled else { return }
+                appPreferences.connectionPostScriptTrigger = trigger
             }
         )
     }
 
     private var scriptText: Binding<String> {
         Binding(
-            get: { appPreferences.connectionScript },
+            get: { appPreferences.connectionPostScript },
             set: { text in
-                guard canEditConnectionScript, appPreferences.isConnectionScriptEnabled else { return }
-                appPreferences.connectionScript = text
+                guard canEditConnectionPostScript, appPreferences.isConnectionPostScriptEnabled else { return }
+                appPreferences.connectionPostScript = text
             }
         )
     }

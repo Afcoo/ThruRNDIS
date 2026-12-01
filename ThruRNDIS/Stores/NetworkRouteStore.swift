@@ -40,7 +40,7 @@ final class NetworkRouteStore: ObservableObject {
 
     private let client: NetworkRoutePrivilegedHelperClient
     private let eventLog: EventLogStore
-    private let connectionScripts: ConnectionScriptService
+    private let connectionPostScripts: ConnectionPostScriptService
     private let defaults: UserDefaults
     private enum DefaultsKey {
         static let usesSelectedSubnets = "NetworkRoute.usesSelectedSubnets"
@@ -52,7 +52,7 @@ final class NetworkRouteStore: ObservableObject {
 
     init(
         eventLog: EventLogStore,
-        connectionScripts: ConnectionScriptService,
+        connectionPostScripts: ConnectionPostScriptService,
         helper: NetworkRouteHelperStore? = nil,
         client: NetworkRoutePrivilegedHelperClient? = nil,
         defaults: UserDefaults = .standard
@@ -61,7 +61,7 @@ final class NetworkRouteStore: ObservableObject {
         self.helper = helper
         self.client = client ?? NetworkRoutePrivilegedHelperClient()
         self.eventLog = eventLog
-        self.connectionScripts = connectionScripts
+        self.connectionPostScripts = connectionPostScripts
         self.defaults = defaults
         usesSelectedSubnets = defaults.bool(forKey: DefaultsKey.usesSelectedSubnets)
         subnetSpecification = defaults.string(forKey: DefaultsKey.subnetSpecification) ?? ""
@@ -224,7 +224,7 @@ final class NetworkRouteStore: ObservableObject {
 
     func updateRNDISRouteReady(_ isReady: Bool) {
         if !isReady {
-            connectionScripts.stop(.routing)
+            connectionPostScripts.stop(.routing)
             rndisIPv4Address = nil
         }
         guard isRNDISRouteReady != isReady else { return }
@@ -254,7 +254,7 @@ final class NetworkRouteStore: ObservableObject {
     }
 
     func usbDidDetach() {
-        connectionScripts.stop(.routing)
+        connectionPostScripts.stop(.routing)
         shouldRunManagedNetwork = false
     }
 
@@ -379,7 +379,7 @@ final class NetworkRouteStore: ObservableObject {
     }
 
     private func queueStop(reason: String) {
-        connectionScripts.stop(.routing)
+        connectionPostScripts.stop(.routing)
         cancelStatusRefreshIfNeeded()
         guard operation != nil || snapshot?.state != .inactive else { return }
         guard !isStopQueued else { return }
@@ -444,7 +444,7 @@ final class NetworkRouteStore: ObservableObject {
     }
 
     private func clearDesiredNetworkState() {
-        connectionScripts.stop(.routing)
+        connectionPostScripts.stop(.routing)
         needsReconciliationAfterRefresh = false
         shouldRunManagedNetwork = false
         guestIPv4Address = nil
@@ -598,13 +598,13 @@ final class NetworkRouteStore: ObservableObject {
                 )
                 // Older helpers cannot confirm reuse. Treat their successful start as an activation.
                 if snapshot.didCreateNetworkService != false {
-                    self.connectionScripts.stop(.routing)
+                    self.connectionPostScripts.stop(.routing)
                 }
-                self.connectionScripts.start(.routing)
+                self.connectionPostScripts.start(.routing)
             } catch {
                 guard self.finishOperation(generation) else { return }
                 self.shouldRunManagedNetwork = false
-                self.connectionScripts.stop(.routing)
+                self.connectionPostScripts.stop(.routing)
                 self.report(error, context: "Could not start Network Routing")
             }
         }
@@ -632,7 +632,7 @@ final class NetworkRouteStore: ObservableObject {
     private func apply(_ snapshot: NetworkRouteSnapshot) {
         self.snapshot = snapshot
         if snapshot.state == .inactive {
-            connectionScripts.stop(.routing)
+            connectionPostScripts.stop(.routing)
         }
         if snapshot.state != .degraded {
             lastErrorMessage = nil

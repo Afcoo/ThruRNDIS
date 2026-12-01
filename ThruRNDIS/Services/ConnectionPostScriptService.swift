@@ -6,7 +6,7 @@ import Combine
 import Darwin
 import Foundation
 
-enum ConnectionScriptTrigger: String, CaseIterable {
+enum ConnectionPostScriptTrigger: String, CaseIterable {
     case usb = "USB attach"
     case routing = "Network Routing"
 
@@ -16,9 +16,9 @@ enum ConnectionScriptTrigger: String, CaseIterable {
 }
 
 @MainActor
-final class ConnectionScriptService {
+final class ConnectionPostScriptService {
     private struct Session {
-        let trigger: ConnectionScriptTrigger
+        let trigger: ConnectionPostScriptTrigger
         let process: Process
         var lifetime: FileHandle?
     }
@@ -26,22 +26,22 @@ final class ConnectionScriptService {
     private let preferences: AppPreferencesStore
     private let eventLog: EventLogStore
     private var session: Session?
-    private var pendingStart: (trigger: ConnectionScriptTrigger, script: String)?
+    private var pendingStart: (trigger: ConnectionPostScriptTrigger, script: String)?
     private var selectionSubscription: AnyCancellable?
 
     init(preferences: AppPreferencesStore, eventLog: EventLogStore) {
         self.preferences = preferences
         self.eventLog = eventLog
-        selectionSubscription = preferences.$connectionScriptTrigger.sink { [weak self] selected in
-            for trigger in ConnectionScriptTrigger.allCases where trigger != selected {
+        selectionSubscription = preferences.$connectionPostScriptTrigger.sink { [weak self] selected in
+            for trigger in ConnectionPostScriptTrigger.allCases where trigger != selected {
                 self?.stop(trigger)
             }
         }
     }
 
-    func start(_ trigger: ConnectionScriptTrigger) {
-        let script = preferences.connectionScript
-        guard trigger == preferences.connectionScriptTrigger,
+    func start(_ trigger: ConnectionPostScriptTrigger) {
+        let script = preferences.connectionPostScript
+        guard trigger == preferences.connectionPostScriptTrigger,
               !script.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         guard geteuid() != 0 else {
             eventLog.append(
@@ -57,14 +57,14 @@ final class ConnectionScriptService {
         launch(script, for: trigger)
     }
 
-    func stop(_ trigger: ConnectionScriptTrigger) {
+    func stop(_ trigger: ConnectionPostScriptTrigger) {
         if pendingStart?.trigger == trigger { pendingStart = nil }
         guard session?.trigger == trigger, let lifetime = session?.lifetime else { return }
         session?.lifetime = nil
         try? lifetime.close()
     }
 
-    private func launch(_ script: String, for trigger: ConnectionScriptTrigger) {
+    private func launch(_ script: String, for trigger: ConnectionPostScriptTrigger) {
         let lifetime = Pipe()
         let result = Pipe()
         let source = Pipe()
@@ -138,7 +138,7 @@ final class ConnectionScriptService {
         }
     }
 
-    private func sessionDidExit(_ process: Process, for trigger: ConnectionScriptTrigger) {
+    private func sessionDidExit(_ process: Process, for trigger: ConnectionPostScriptTrigger) {
         guard let session, session.process === process else { return }
         self.session = nil
         if session.lifetime != nil {
