@@ -112,7 +112,8 @@ final class NetworkRouteController: @unchecked Sendable {
             }
             let current = snapshot(
                 for: existing,
-                systemConfiguration: existingSystemConfiguration
+                systemConfiguration: existingSystemConfiguration,
+                didCreateNetworkService: false
             ).snapshot
             if existing.network == requested, current.state == .active {
                 ownedConfiguration = existing
@@ -180,7 +181,8 @@ final class NetworkRouteController: @unchecked Sendable {
 
             let evaluation = snapshot(
                 for: owned,
-                systemConfiguration: try systemConfiguration.inspect()
+                systemConfiguration: try systemConfiguration.inspect(),
+                didCreateNetworkService: true
             )
             guard evaluation.snapshot.state == .active else {
                 let detail = evaluation.failures.isEmpty
@@ -249,7 +251,8 @@ final class NetworkRouteController: @unchecked Sendable {
     private func snapshot(
         for owned: OwnedConfiguration,
         systemConfiguration systemSnapshot:
-            NetworkRouteSystemConfigurationSnapshot
+            NetworkRouteSystemConfigurationSnapshot,
+        didCreateNetworkService: Bool? = nil
     ) -> (snapshot: NetworkRouteSnapshot, failures: [String]) {
         let network = owned.network
         let member = ThruRNDISNetworkRoute.memberInterfaceName
@@ -325,7 +328,8 @@ final class NetworkRouteController: @unchecked Sendable {
             vznatGatewayIPv4Address: network.vznatGatewayIPv4Address,
             bridgeInterfaceName: network.bridgeInterfaceName,
             bondInterfaceName: owned.bondInterfaceName,
-            selectedSubnets: network.policy.subnetSpecification
+            selectedSubnets: network.policy.subnetSpecification,
+            didCreateNetworkService: didCreateNetworkService
         )
         return (snapshot, readinessFailures)
     }

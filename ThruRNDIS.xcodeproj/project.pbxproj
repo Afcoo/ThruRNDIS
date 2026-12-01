@@ -31,6 +31,7 @@
 		9A0000000000000000000002 /* OnboardingWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000102 /* OnboardingWindowController.swift */; };
 		9A0000000000000000000003 /* USBAttachmentPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000103 /* USBAttachmentPrompt.swift */; };
 		9A0000000000000000000004 /* LaunchAtLoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000104 /* LaunchAtLoginService.swift */; };
+		5BF8601A24BC411E9D4C84D7 /* ConnectionScriptService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A10A627C9A4F3FB5B14B9F /* ConnectionScriptService.swift */; };
 		9A0000000000000000000005 /* GeneralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000105 /* GeneralView.swift */; };
 		9A0000000000000000000006 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000106 /* OnboardingView.swift */; };
 		9A0000000000000000000007 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000107 /* SettingsWindowController.swift */; };
@@ -81,6 +82,7 @@
 		NR1000000000000000000008 /* NetworkRouteHelperPermissionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = NR1000000000000000000108 /* NetworkRouteHelperPermissionView.swift */; };
 		NR1000000000000000000009 /* NetworkRouteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = NR1000000000000000000109 /* NetworkRouteView.swift */; };
 		AB09EF264CEB440C90000101 /* MiscView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB09EF264CEB440C90000102 /* MiscView.swift */; };
+		36968210DB2443E8A5940A0A /* ShellScriptEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3F88C84325A46D199F8F773 /* ShellScriptEditor.swift */; };
 		NR1000000000000000000010 /* LegacyNetworkRouteHelperMigrationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = NR1000000000000000000110 /* LegacyNetworkRouteHelperMigrationService.swift */; };
 		NR1000000000000000000011 /* NetworkRouteModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = NR1000000000000000000101 /* NetworkRouteModels.swift */; };
 		EB5000000000000000000011 /* NetworkRoutePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB5000000000000000000101 /* NetworkRoutePolicy.swift */; };
@@ -169,6 +171,7 @@
 		9A0000000000000000000102 /* OnboardingWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingWindowController.swift; sourceTree = "<group>"; };
 		9A0000000000000000000103 /* USBAttachmentPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBAttachmentPrompt.swift; sourceTree = "<group>"; };
 		9A0000000000000000000104 /* LaunchAtLoginService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginService.swift; sourceTree = "<group>"; };
+		28A10A627C9A4F3FB5B14B9F /* ConnectionScriptService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionScriptService.swift; sourceTree = "<group>"; };
 		9A0000000000000000000105 /* GeneralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralView.swift; sourceTree = "<group>"; };
 		9A0000000000000000000106 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		9A0000000000000000000107 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
@@ -223,6 +226,7 @@
 		NR1000000000000000000108 /* NetworkRouteHelperPermissionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkRouteHelperPermissionView.swift; sourceTree = "<group>"; };
 		NR1000000000000000000109 /* NetworkRouteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkRouteView.swift; sourceTree = "<group>"; };
 		AB09EF264CEB440C90000102 /* MiscView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiscView.swift; sourceTree = "<group>"; };
+		E3F88C84325A46D199F8F773 /* ShellScriptEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellScriptEditor.swift; sourceTree = "<group>"; };
 		NR1000000000000000000110 /* LegacyNetworkRouteHelperMigrationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyNetworkRouteHelperMigrationService.swift; sourceTree = "<group>"; };
 		NR100000000000000000011A /* NetworkRouteController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkRouteController.swift; sourceTree = "<group>"; };
 		NR100000000000000000011B /* NetworkRoutePrivilegedHelperService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkRoutePrivilegedHelperService.swift; sourceTree = "<group>"; };
@@ -347,6 +351,7 @@
 				8B0000000000000000000105 /* USBAccessoryMonitor.swift */,
 				8B0000000000000000000107 /* VMConfigurationFactory.swift */,
 				9A0000000000000000000104 /* LaunchAtLoginService.swift */,
+				28A10A627C9A4F3FB5B14B9F /* ConnectionScriptService.swift */,
 				B10000000000000000000103 /* VMAssetReleaseService.swift */,
 				B10000000000000000000104 /* VMAssetDownloadService.swift */,
 				B10000000000000000000105 /* VMAssetInstallService.swift */,
@@ -417,6 +422,7 @@
 				9A0000000000000000000105 /* GeneralView.swift */,
 				NR1000000000000000000109 /* NetworkRouteView.swift */,
 				AB09EF264CEB440C90000102 /* MiscView.swift */,
+				E3F88C84325A46D199F8F773 /* ShellScriptEditor.swift */,
 				8B000000000000000000010C /* VirtualMachineView.swift */,
 				8B000000000000000000010D /* USBDevicesView.swift */,
 				9A0000000000000000000109 /* InfoView.swift */,
@@ -609,6 +615,7 @@
 				NR1000000000000000000008 /* NetworkRouteHelperPermissionView.swift in Sources */,
 				NR1000000000000000000009 /* NetworkRouteView.swift in Sources */,
 				AB09EF264CEB440C90000101 /* MiscView.swift in Sources */,
+				36968210DB2443E8A5940A0A /* ShellScriptEditor.swift in Sources */,
 				NR1000000000000000000010 /* LegacyNetworkRouteHelperMigrationService.swift in Sources */,
 				PF1000000000000000000001 /* PortForwardingStore.swift in Sources */,
 				DE1000000000000000000001 /* AppPreferencesStore.swift in Sources */,
@@ -642,6 +649,7 @@
 				9A0000000000000000000008 /* ConsoleWindowController.swift in Sources */,
 				9A0000000000000000000003 /* USBAttachmentPrompt.swift in Sources */,
 				9A0000000000000000000004 /* LaunchAtLoginService.swift in Sources */,
+				5BF8601A24BC411E9D4C84D7 /* ConnectionScriptService.swift in Sources */,
 				8B000000000000000000000B /* SettingsView.swift in Sources */,
 				9A0000000000000000000005 /* GeneralView.swift in Sources */,
 				9A0000000000000000000009 /* InfoView.swift in Sources */,

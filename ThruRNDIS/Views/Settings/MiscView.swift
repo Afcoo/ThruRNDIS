@@ -6,6 +6,8 @@ import SwiftUI
 
 struct MiscView: View {
     @EnvironmentObject private var store: TetheringStore
+    @EnvironmentObject private var appPreferences: AppPreferencesStore
+    @EnvironmentObject private var usbSession: USBSessionStore
     @EnvironmentObject private var networkRoute: NetworkRouteStore
     @EnvironmentObject private var portForwarding: PortForwardingStore
 
@@ -61,8 +63,60 @@ struct MiscView: View {
             } header: {
                 Text("TCP/UDP Port Forwarding")
             }
+
+            Section {
+                Toggle(
+                    "When a USB device is attached",
+                    isOn: scriptSelection(for: .usb)
+                )
+                .toggleStyle(.checkbox)
+
+                Toggle(
+                    "When Network Routing starts",
+                    isOn: scriptSelection(for: .routing)
+                )
+                .toggleStyle(.checkbox)
+
+                if appPreferences.connectionScriptTrigger != nil {
+                    ShellScriptEditor(text: scriptText)
+                        .frame(height: 90)
+                }
+            } header: {
+                Text("Connection Script")
+            } footer: {
+                Text("The script runs on this Mac as your user using /bin/sh. To edit these settings, disconnect the USB device from the VM and wait for Network Routing to stop.")
+            }
+            .disabled(!canEditConnectionScript)
         }
         .onAppear { networkRoute.refresh() }
+    }
+
+    private var canEditConnectionScript: Bool {
+        usbSession.attachedAccessoryID == nil && !networkRoute.isManagingNetwork
+    }
+
+    private var scriptText: Binding<String> {
+        Binding(
+            get: { appPreferences.connectionScript },
+            set: { text in
+                guard canEditConnectionScript else { return }
+                appPreferences.connectionScript = text
+            }
+        )
+    }
+
+    private func scriptSelection(for trigger: ConnectionScriptTrigger) -> Binding<Bool> {
+        Binding(
+            get: { appPreferences.connectionScriptTrigger == trigger },
+            set: { isSelected in
+                guard canEditConnectionScript else { return }
+                if isSelected {
+                    appPreferences.connectionScriptTrigger = trigger
+                } else if appPreferences.connectionScriptTrigger == trigger {
+                    appPreferences.connectionScriptTrigger = nil
+                }
+            }
+        )
     }
 
     private var activeRNDISIPv4Address: String? {

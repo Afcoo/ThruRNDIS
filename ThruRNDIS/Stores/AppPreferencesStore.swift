@@ -40,6 +40,20 @@ final class AppPreferencesStore: ObservableObject {
         }
     }
 
+    @Published var connectionScriptTrigger: ConnectionScriptTrigger? {
+        didSet {
+            guard !isResettingPersistedValues else { return }
+            defaults.set(connectionScriptTrigger?.rawValue, forKey: DefaultsKey.connectionScriptTrigger)
+        }
+    }
+
+    @Published var connectionScript: String {
+        didSet {
+            guard !isResettingPersistedValues else { return }
+            defaults.set(connectionScript, forKey: DefaultsKey.connectionScript)
+        }
+    }
+
     @Published private(set) var hasCompletedOnboarding: Bool
     @Published private(set) var usbAutoConnectIdentities:
         Set<USBAccessoryReconnectIdentity>
@@ -56,6 +70,8 @@ final class AppPreferencesStore: ObservableObject {
     ) {
         self.launchAtLoginService = launchAtLoginService
         self.defaults = defaults
+        self.connectionScriptTrigger = Self.restoreConnectionScriptTrigger(from: defaults)
+        self.connectionScript = defaults.string(forKey: DefaultsKey.connectionScript) ?? ""
         self.suppressesADBWarnings = defaults.bool(forKey: DefaultsKey.suppressesADBWarnings)
         self.isDebugModeEnabled = defaults.bool(
             forKey: DefaultsKey.isDebugModeEnabled
@@ -143,8 +159,12 @@ final class AppPreferencesStore: ObservableObject {
         }
 
         defaults.removeObject(forKey: DefaultsKey.suppressesADBWarnings)
+        defaults.removeObject(forKey: DefaultsKey.connectionScriptTrigger)
+        defaults.removeObject(forKey: DefaultsKey.connectionScript)
 
         isResettingPersistedValues = true
+        connectionScriptTrigger = nil
+        connectionScript = ""
         suppressesADBWarnings = false
         isDebugModeEnabled = false
         shouldAskToAttachDetectedUSBDevices = true
@@ -167,6 +187,32 @@ final class AppPreferencesStore: ObservableObject {
         static let shouldAskToAttachDetectedUSBDevices = "USB.askToAttachDetectedDevices"
         static let usbAutoConnectIdentities = "USB.autoConnectIdentities.v1"
         static let suppressesADBWarnings = "USB.suppressesADBWarnings"
+        static let connectionScriptTrigger = "ConnectionScript.trigger"
+        static let connectionScript = "NetworkRouting.postScript"
+    }
+
+    private static func restoreConnectionScriptTrigger(from defaults: UserDefaults) -> ConnectionScriptTrigger? {
+        let usbKey = "USB.attachScriptEnabled"
+        let routingKey = "NetworkRouting.postScriptEnabled"
+        defer {
+            defaults.removeObject(forKey: usbKey)
+            defaults.removeObject(forKey: routingKey)
+        }
+        if let saved = defaults.string(forKey: DefaultsKey.connectionScriptTrigger) {
+            return ConnectionScriptTrigger(rawValue: saved)
+        }
+
+        // When both legacy triggers were enabled, retain the original post-routing behavior.
+        let trigger: ConnectionScriptTrigger
+        if defaults.bool(forKey: routingKey) {
+            trigger = .routing
+        } else if defaults.bool(forKey: usbKey) {
+            trigger = .usb
+        } else {
+            return nil
+        }
+        defaults.set(trigger.rawValue, forKey: DefaultsKey.connectionScriptTrigger)
+        return trigger
     }
 
     private static func restoredUSBAutoConnectIdentities(
