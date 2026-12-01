@@ -67,29 +67,29 @@ struct MiscView: View {
             }
 
             Section {
-                Group {
-                    Toggle("Enable", isOn: scriptEnabled)
-                        .toggleStyle(.switch)
-                        .accessibilityLabel("Run Script After Connecting")
+                Toggle("Enable", isOn: scriptEnabled)
+                    .toggleStyle(.switch)
+                    .accessibilityLabel("Run Script After Connecting")
+                    .disabled(!canEditConnectionPostScript)
 
-                    Picker("Trigger", selection: scriptTrigger) {
-                        Text("When a USB device is attached").tag(ConnectionPostScriptTrigger.usb)
-                        Text("When Network Routing starts").tag(ConnectionPostScriptTrigger.routing)
-                    }
-                    .pickerStyle(.menu)
-                    .disabled(!appPreferences.isConnectionPostScriptEnabled)
+                if appPreferences.isConnectionPostScriptEnabled {
+                    Group {
+                        Picker("Trigger", selection: scriptTrigger) {
+                            Text("When a USB device is attached").tag(ConnectionPostScriptTrigger.usb)
+                            Text("When Network Routing starts").tag(ConnectionPostScriptTrigger.routing)
+                        }
+                        .pickerStyle(.menu)
 
-                    if appPreferences.isConnectionPostScriptEnabled {
                         ShellScriptEditor(text: scriptText)
                             .frame(height: 90)
                     }
-                }
-                .disabled(!canEditConnectionPostScript)
+                    .disabled(!canEditConnectionPostScript)
 
-                Button(action: openScriptOutput) {
-                    Label("View Script Output…", systemImage: "terminal")
+                    Button(action: openScriptOutput) {
+                        Label("View Script Output…", systemImage: "terminal")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
                 }
-                .frame(maxWidth: .infinity, alignment: .trailing)
             } header: {
                 Text("Run Script After Connecting")
             } footer: {
