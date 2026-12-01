@@ -40,6 +40,7 @@ final class NetworkRouteStore: ObservableObject {
 
     private let client: NetworkRoutePrivilegedHelperClient
     private let eventLog: EventLogStore
+    private let connectionPostScripts: ConnectionPostScriptService
     private let defaults: UserDefaults
     private enum DefaultsKey {
         static let usesSelectedSubnets = "NetworkRoute.usesSelectedSubnets"
@@ -51,6 +52,7 @@ final class NetworkRouteStore: ObservableObject {
 
     init(
         eventLog: EventLogStore,
+        connectionPostScripts: ConnectionPostScriptService,
         helper: NetworkRouteHelperStore? = nil,
         client: NetworkRoutePrivilegedHelperClient? = nil,
         defaults: UserDefaults = .standard
@@ -59,6 +61,7 @@ final class NetworkRouteStore: ObservableObject {
         self.helper = helper
         self.client = client ?? NetworkRoutePrivilegedHelperClient()
         self.eventLog = eventLog
+        self.connectionPostScripts = connectionPostScripts
         self.defaults = defaults
         usesSelectedSubnets = defaults.bool(forKey: DefaultsKey.usesSelectedSubnets)
         subnetSpecification = defaults.string(forKey: DefaultsKey.subnetSpecification) ?? ""
@@ -80,10 +83,16 @@ final class NetworkRouteStore: ObservableObject {
         .store(in: &helperCancellables)
     }
 
+    private var isChangingManagedNetwork: Bool {
+        operation == .starting || operation == .stopping || isStopQueued
+    }
+
+    var isManagingNetwork: Bool {
+        hasManagedNetwork || isChangingManagedNetwork
+    }
+
     var isOperationInProgress: Bool {
-        (operation != nil && operation != .refreshing)
-            || helper.isOperationInProgress
-            || isStopQueued
+        isChangingManagedNetwork || helper.isOperationInProgress
     }
 
     private var isReadyToRoute: Bool {
@@ -100,7 +109,7 @@ final class NetworkRouteStore: ObservableObject {
             && subnetValidationError == nil
     }
 
-    var canEditRoutingPolicy: Bool { !isOperationInProgress && !hasManagedNetwork }
+    var canEditRoutingPolicy: Bool { !isManagingNetwork && !helper.isOperationInProgress }
 
     private func routingPolicy() throws -> NetworkRoutePolicy {
         try NetworkRoutePolicy(selectedSubnets: usesSelectedSubnets ? subnetSpecification : nil)
@@ -215,6 +224,7 @@ final class NetworkRouteStore: ObservableObject {
 
     func updateRNDISRouteReady(_ isReady: Bool) {
         if !isReady {
+            connectionPostScripts.stop(.routing)
             rndisIPv4Address = nil
         }
         guard isRNDISRouteReady != isReady else { return }
@@ -244,6 +254,7 @@ final class NetworkRouteStore: ObservableObject {
     }
 
     func usbDidDetach() {
+        connectionPostScripts.stop(.routing)
         shouldRunManagedNetwork = false
     }
 
@@ -368,6 +379,7 @@ final class NetworkRouteStore: ObservableObject {
     }
 
     private func queueStop(reason: String) {
+        connectionPostScripts.stop(.routing)
         cancelStatusRefreshIfNeeded()
         guard operation != nil || snapshot?.state != .inactive else { return }
         guard !isStopQueued else { return }
@@ -432,6 +444,7 @@ final class NetworkRouteStore: ObservableObject {
     }
 
     private func clearDesiredNetworkState() {
+        connectionPostScripts.stop(.routing)
         needsReconciliationAfterRefresh = false
         shouldRunManagedNetwork = false
         guestIPv4Address = nil
@@ -466,14 +479,9 @@ final class NetworkRouteStore: ObservableObject {
 
     private func routeLeaseDidInvalidate() {
         reconciliationGeneration &+= 1
-        needsReconciliationAfterRefresh = false
+        clearDesiredNetworkState()
         operation = nil
         snapshot = nil
-        guestIPv4Address = nil
-        vznatGatewayIPv4Address = nil
-        rndisIPv4Address = nil
-        isRNDISRouteReady = false
-        shouldRunManagedNetwork = false
         appendEventLog(
             "The Network Helper lease was interrupted; clearing the guest control path and attempting fail-safe cleanup.",
             level: .error
@@ -583,13 +591,20 @@ final class NetworkRouteStore: ObservableObject {
                     )
                     return
                 }
+                guard snapshot.state == .active else { return }
                 self.appendEventLog(
                     "The managed IPv4 network path is active through \(snapshot.bondInterfaceName ?? "unknown Bond") and \(snapshot.bridgeInterfaceName ?? "unknown bridge") to guest \(guestIPv4Address).",
                     level: .info
                 )
+                // Older helpers cannot confirm reuse. Treat their successful start as an activation.
+                if snapshot.didCreateNetworkService != false {
+                    self.connectionPostScripts.stop(.routing)
+                }
+                self.connectionPostScripts.start(.routing)
             } catch {
                 guard self.finishOperation(generation) else { return }
                 self.shouldRunManagedNetwork = false
+                self.connectionPostScripts.stop(.routing)
                 self.report(error, context: "Could not start Network Routing")
             }
         }
@@ -616,6 +631,9 @@ final class NetworkRouteStore: ObservableObject {
 
     private func apply(_ snapshot: NetworkRouteSnapshot) {
         self.snapshot = snapshot
+        if snapshot.state == .inactive {
+            connectionPostScripts.stop(.routing)
+        }
         if snapshot.state != .degraded {
             lastErrorMessage = nil
         }

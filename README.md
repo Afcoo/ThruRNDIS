@@ -50,7 +50,8 @@ brew install --cask afcoo/tap/thrurndis
    ![Passing a USB device to ThruRNDIS from Virtual Machine Accessories](./images/accessory-access-onboarding.gif)
 
 3. **(Optional) IPv4 routing and port forwarding.** To keep your current default route and DNS, choose **Settings → Network Routing → Selected subnets only** while routing is stopped. Enter IPv4 networks separated by commas, such as `10.10.0.0/24, 172.16.1.0/24`. The default mode uses the guest as router and DNS. Configure TCP/UDP port forwarding in **Settings → Misc** before connecting the device.
-4. **Confirm the USB device connection:** Approve the connection in the USB device connection pop-up.
+4. **(Optional) Run a script after connecting.** In **Settings → Misc → Run Script After Connecting**, enable the script, choose USB attachment or Network Routing startup, and enter your shell commands. The script runs on your Mac under your user account with `/bin/sh`. Its process group stops when the selected connection ends. Open **View Script Output…** to follow standard output and errors live. The app keeps the most recent 4 MB of the latest run in memory.
+5. **Confirm the USB device connection:** Approve the connection in the USB device connection pop-up.
 
 ## How It Works
 

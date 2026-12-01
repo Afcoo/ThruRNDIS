@@ -32,6 +32,8 @@ struct NetworkRouteSnapshot: Codable, Equatable, Sendable {
     let bridgeInterfaceName: String?
     let bondInterfaceName: String?
     let selectedSubnets: String?
+    // Only start replies describe activation. Older helpers omit this field.
+    let didCreateNetworkService: Bool?
 
     static let inactive = Self(
         state: .inactive,
@@ -39,6 +41,7 @@ struct NetworkRouteSnapshot: Codable, Equatable, Sendable {
         vznatGatewayIPv4Address: nil,
         bridgeInterfaceName: nil,
         bondInterfaceName: nil,
-        selectedSubnets: nil
+        selectedSubnets: nil,
+        didCreateNetworkService: nil
     )
 }

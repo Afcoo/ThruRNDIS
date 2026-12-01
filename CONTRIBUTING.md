@@ -152,5 +152,8 @@ and include:
 - screenshots for visible UI changes;
 - documentation updates for user-facing or operational changes.
 
+Upload PR screenshots as GitHub attachments and keep local copies outside the
+repository.
+
 The intended merge strategy is squash merge so that the validated pull request
 title becomes the commit on `main`.

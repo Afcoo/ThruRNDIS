@@ -1,6 +1,10 @@
 # Finder
 .DS_Store
 
+# Retired PR screenshots
+/images/connection-script-settings-ko.png
+/images/selected-subnet-routing-ko.png
+
 # Local workspace/generated artifacts
 .codex/
 /init

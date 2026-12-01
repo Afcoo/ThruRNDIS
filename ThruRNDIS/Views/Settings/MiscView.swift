@@ -6,8 +6,13 @@ import SwiftUI
 
 struct MiscView: View {
     @EnvironmentObject private var store: TetheringStore
+    @EnvironmentObject private var appPreferences: AppPreferencesStore
+    @EnvironmentObject private var usbSession: USBSessionStore
     @EnvironmentObject private var networkRoute: NetworkRouteStore
     @EnvironmentObject private var portForwarding: PortForwardingStore
+    @State private var scriptOutputStatus: ScriptOutputStore.Status = .idle
+
+    let openScriptOutput: () -> Void
 
     var body: some View {
         Form {
@@ -61,8 +66,89 @@ struct MiscView: View {
             } header: {
                 Text("TCP/UDP Port Forwarding")
             }
+
+            Section {
+                Toggle("Enable", isOn: scriptEnabled)
+                    .toggleStyle(.switch)
+                    .accessibilityLabel("Run Script After Connecting")
+                    .disabled(!canEditConnectionPostScript)
+
+                if appPreferences.isConnectionPostScriptEnabled {
+                    Group {
+                        Picker("Trigger", selection: scriptTrigger) {
+                            Text("When a USB device is attached").tag(ConnectionPostScriptTrigger.usb)
+                            Text("When Network Routing starts").tag(ConnectionPostScriptTrigger.routing)
+                        }
+                        .pickerStyle(.menu)
+
+                        ShellScriptEditor(text: scriptText)
+                            .frame(height: 90)
+                    }
+                    .disabled(!canEditConnectionPostScript)
+
+                    LabeledContent("Status") {
+                        SettingsStatusLabel(
+                            title: scriptOutputStatus.title,
+                            appearance: scriptStatusAppearance
+                        )
+                    }
+
+                    Button(action: openScriptOutput) {
+                        Label("View Script Output…", systemImage: "terminal")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+            } header: {
+                Text("Run Script After Connecting")
+            } footer: {
+                Text("The script runs on this Mac as your user using /bin/sh.")
+            }
         }
+        .onReceive(store.scriptOutputStatusPublisher) { scriptOutputStatus = $0 }
         .onAppear { networkRoute.refresh() }
+    }
+
+    private var canEditConnectionPostScript: Bool {
+        usbSession.attachedAccessoryID == nil && !networkRoute.isManagingNetwork
+    }
+
+    private var scriptStatusAppearance: SettingsStatusAppearance {
+        switch scriptOutputStatus {
+        case .idle, .stopped, .exited(0): .stopped
+        case .running: .active
+        case .stopping: .transitioning
+        case .failed, .exited: .failed
+        }
+    }
+
+    private var scriptEnabled: Binding<Bool> {
+        Binding(
+            get: { appPreferences.isConnectionPostScriptEnabled },
+            set: { enabled in
+                guard canEditConnectionPostScript else { return }
+                appPreferences.isConnectionPostScriptEnabled = enabled
+            }
+        )
+    }
+
+    private var scriptTrigger: Binding<ConnectionPostScriptTrigger> {
+        Binding(
+            get: { appPreferences.selectedConnectionPostScriptTrigger },
+            set: { trigger in
+                guard canEditConnectionPostScript, appPreferences.isConnectionPostScriptEnabled else { return }
+                appPreferences.connectionPostScriptTrigger = trigger
+            }
+        )
+    }
+
+    private var scriptText: Binding<String> {
+        Binding(
+            get: { appPreferences.connectionPostScript },
+            set: { text in
+                guard canEditConnectionPostScript, appPreferences.isConnectionPostScriptEnabled else { return }
+                appPreferences.connectionPostScript = text
+            }
+        )
     }
 
     private var activeRNDISIPv4Address: String? {

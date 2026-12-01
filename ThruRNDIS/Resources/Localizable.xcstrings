@@ -3375,6 +3375,106 @@
         }
       }
     },
+    "Run Script After Connecting" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결 후 스크립트 실행"
+          }
+        }
+      }
+    },
+    "Trigger" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실행 시점"
+          }
+        }
+      }
+    },
+    "When a USB device is attached" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디바이스가 Attach 되었을 때"
+          }
+        }
+      }
+    },
+    "When Network Routing starts" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "네트워크 라우팅이 시작될 때"
+          }
+        }
+      }
+    },
+    "Not run yet" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실행 전"
+          }
+        }
+      }
+    },
+    "Script Output" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스크립트 출력"
+          }
+        }
+      }
+    },
+    "Shell exited with status %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "셸 종료 (코드 %lld)"
+          }
+        }
+      }
+    },
+    "View Script Output…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스크립트 출력 보기…"
+          }
+        }
+      }
+    },
+    "The script runs on this Mac as your user using /bin/sh." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스크립트는 이 Mac에서 사용자 권한으로 /bin/sh를 통해 실행됩니다."
+          }
+        }
+      }
+    },
+    "Shell script" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "셸 스크립트"
+          }
+        }
+      }
+    },
     "Misc" : {
       "localizations" : {
         "ko" : {

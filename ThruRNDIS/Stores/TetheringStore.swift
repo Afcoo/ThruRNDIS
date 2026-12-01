@@ -65,6 +65,11 @@ final class TetheringStore: ObservableObject {
     let networkRoute: NetworkRouteStore
     let portForwarding: PortForwardingStore
 
+    var scriptOutputStatusPublisher: Published<ScriptOutputStore.Status>.Publisher {
+        connectionPostScripts.output.$status
+    }
+
+    private let connectionPostScripts: ConnectionPostScriptService
     private let vmCoordinator: VMCoordinator
     private let usbCoordinator: USBAccessoryCoordinator
     private let assetProvider: VMAssetProviding
@@ -128,6 +133,7 @@ final class TetheringStore: ObservableObject {
         vmConfiguration: VMConfigurationStore,
         appPreferences: AppPreferencesStore,
         networkRoute: NetworkRouteStore,
+        connectionPostScripts: ConnectionPostScriptService,
         portForwarding: PortForwardingStore,
         runtimeEntitlementSnapshotProvider: @escaping () -> RuntimeEntitlementSnapshot = {
             .current
@@ -141,6 +147,7 @@ final class TetheringStore: ObservableObject {
         self.usbSession = usbSession
         self.vmConfiguration = vmConfiguration
         self.appPreferences = appPreferences
+        self.connectionPostScripts = connectionPostScripts
         self.networkRoute = networkRoute
         self.portForwarding = portForwarding
         self.runtimeEntitlementSnapshotProvider = runtimeEntitlementSnapshotProvider
@@ -787,6 +794,7 @@ final class TetheringStore: ObservableObject {
     func prepareForApplicationTermination() async {
         guard applicationState != .terminating else { return }
         applicationState = .terminating
+        connectionPostScripts.stop(.usb)
         appendEventLog(
             "Application terminating.",
             level: .debug,
@@ -921,6 +929,7 @@ final class TetheringStore: ObservableObject {
         }
         vmCoordinator.onStopped = { [weak self] in
             guard let self else { return }
+            self.connectionPostScripts.stop(.usb)
             self.networkRoute.vmDidStop()
             self.portForwarding.vmDidStop()
             self.workflowCoordinator.vmDidStop()
@@ -933,7 +942,14 @@ final class TetheringStore: ObservableObject {
             self.syncUSBState()
             let attachedAccessoryID = self.usbSession.attachedAccessoryID
             if attachedAccessoryID != previousAttachedAccessoryID {
+                if previousAttachedAccessoryID != nil {
+                    self.connectionPostScripts.stop(.usb)
+                    self.networkRoute.usbDidDetach()
+                }
                 if attachedAccessoryID != nil {
+                    if self.acceptsNewWork {
+                        self.connectionPostScripts.start(.usb)
+                    }
                     let allowsAutomaticNetworkRoutingStart =
                         !self.appPreferences.isDebugModeEnabled
                         || self.workflowCoordinator
@@ -949,8 +965,6 @@ final class TetheringStore: ObservableObject {
                             category: .network
                         )
                     }
-                } else {
-                    self.networkRoute.usbDidDetach()
                 }
             }
             self.workflowCoordinator.usbStateDidChange()

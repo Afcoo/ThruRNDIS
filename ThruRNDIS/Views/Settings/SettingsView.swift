@@ -9,6 +9,7 @@ struct SettingsView: View {
     @State private var selectedSection: SettingsSection = .general
 
     let openConsole: () -> Void
+    let openScriptOutput: () -> Void
     let resetAndQuit: () -> Void
 
     var body: some View {
@@ -31,7 +32,7 @@ struct SettingsView: View {
                 case .networkRoute:
                     NetworkRouteView()
                 case .misc:
-                    MiscView()
+                    MiscView(openScriptOutput: openScriptOutput)
                 case .info:
                     InfoView(resetAndQuit: resetAndQuit)
                 }
