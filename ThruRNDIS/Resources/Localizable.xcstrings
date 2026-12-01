@@ -3415,6 +3415,46 @@
         }
       }
     },
+    "Not run yet" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실행 전"
+          }
+        }
+      }
+    },
+    "Script Output" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스크립트 출력"
+          }
+        }
+      }
+    },
+    "Shell exited with status %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "셸 종료 (코드 %lld)"
+          }
+        }
+      }
+    },
+    "View Script Output…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "스크립트 출력 보기…"
+          }
+        }
+      }
+    },
     "The script runs on this Mac as your user using /bin/sh." : {
       "localizations" : {
         "ko" : {

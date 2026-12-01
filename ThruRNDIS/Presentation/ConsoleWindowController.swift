@@ -8,23 +8,41 @@ import SwiftUI
 @MainActor
 final class ConsoleWindowController: NSWindowController, NSWindowDelegate {
     static let frameAutosaveName = "ThruRNDISVMConsoleWindow"
+    static let scriptOutputFrameAutosaveName = "ThruRNDISScriptOutputWindow"
 
-    private var restoresAccessoryActivationPolicy = false
+    private static var openConsoles: Set<ObjectIdentifier> = []
+    private static var restoresAccessoryActivationPolicy = false
+    private let onClose: (() -> Void)?
 
-    init(store: TetheringStore) {
-        let rootView = ConsoleView()
-            .environmentObject(store)
-            .environmentObject(store.consoleSession)
-        let hostingController = NSHostingController(rootView: rootView)
+    convenience init(store: TetheringStore) {
+        self.init(
+            content: ConsoleView().environmentObject(store).environmentObject(store.consoleSession),
+            title: String(localized: "VM Console"),
+            frameName: Self.frameAutosaveName
+        )
+    }
+
+    convenience init(connectionPostScripts: ConnectionPostScriptService, onClose: @escaping () -> Void) {
+        self.init(
+            content: ScriptOutputView(store: connectionPostScripts.output, resize: connectionPostScripts.resizeOutput),
+            title: String(localized: "Script Output"),
+            frameName: Self.scriptOutputFrameAutosaveName,
+            onClose: onClose
+        )
+    }
+
+    private init(content: some View, title: String, frameName: String, onClose: (() -> Void)? = nil) {
+        self.onClose = onClose
+        let hostingController = NSHostingController(rootView: content)
         let window = NSWindow(contentViewController: hostingController)
 
-        window.title = String(localized: "VM Console")
+        window.title = title
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
         window.setContentSize(NSSize(width: 960, height: 600))
         window.minSize = NSSize(width: 680, height: 420)
         window.isReleasedWhenClosed = false
         window.isRestorable = false
-        window.setFrameAutosaveName(Self.frameAutosaveName)
+        window.setFrameAutosaveName(frameName)
         window.center()
 
         super.init(window: window)
@@ -37,9 +55,10 @@ final class ConsoleWindowController: NSWindowController, NSWindowDelegate {
     }
 
     func show() {
-        // Accessory apps have no system menu bar. Show Edit while the console is open.
+        // Keep the Edit menu available until the last terminal window closes.
+        Self.openConsoles.insert(ObjectIdentifier(self))
         if NSApp.activationPolicy() == .accessory {
-            restoresAccessoryActivationPolicy = NSApp.setActivationPolicy(.regular)
+            Self.restoresAccessoryActivationPolicy = NSApp.setActivationPolicy(.regular)
         }
         showWindow(nil)
         window?.makeKeyAndOrderFront(nil)
@@ -47,9 +66,11 @@ final class ConsoleWindowController: NSWindowController, NSWindowDelegate {
     }
 
     func windowWillClose(_ notification: Notification) {
-        if restoresAccessoryActivationPolicy {
+        Self.openConsoles.remove(ObjectIdentifier(self))
+        if Self.openConsoles.isEmpty, Self.restoresAccessoryActivationPolicy {
             NSApp.setActivationPolicy(.accessory)
-            restoresAccessoryActivationPolicy = false
+            Self.restoresAccessoryActivationPolicy = false
         }
+        onClose?()
     }
 }

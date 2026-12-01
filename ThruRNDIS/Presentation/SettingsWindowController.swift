@@ -11,10 +11,12 @@ final class SettingsWindowController: NSWindowController {
         store: TetheringStore,
         assetWorkflowCoordinator: VMAssetWorkflowCoordinator,
         openConsole: @escaping () -> Void,
+        openScriptOutput: @escaping () -> Void,
         resetAndQuit: @escaping () -> Void
     ) {
         let rootView = SettingsView(
             openConsole: openConsole,
+            openScriptOutput: openScriptOutput,
             resetAndQuit: resetAndQuit
         )
             .environmentObject(store)

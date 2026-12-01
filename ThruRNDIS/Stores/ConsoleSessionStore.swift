@@ -5,26 +5,6 @@ Copyright (C) 2026 Afcoo.
 import Combine
 import Foundation
 
-struct ConsoleOutputState: Equatable {
-    var data = Data()
-    var startOffset = 0
-    var resetSequence = 0
-
-    var plainText: String {
-        String(decoding: data, as: UTF8.self)
-            .replacingOccurrences(of: Self.controlSequences, with: "", options: .regularExpression)
-            .replacingOccurrences(of: "\r\n", with: "\n")
-            .replacingOccurrences(of: "\r", with: "\n")
-    }
-
-    // CSI, OSC, other escape strings, and control characters outside tabs and line breaks.
-    private static let controlSequences =
-        #"\x1B\[[0-?]*[ -/]*(?:[@-~]|\z)"#
-        + #"|\x1B\][^\x07\x1B]*(?:\x07|\x1B\\|\z)"#
-        + #"|\x1B[PX^_][^\x1B]*(?:\x1B\\|\z)"#
-        + #"|\x1B[ -/]*[0-~]|[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]"#
-}
-
 enum GuestRNDISIPv4AddressUpdate: Equatable {
     case available(String)
     case unavailable
@@ -57,7 +37,7 @@ final class ConsoleSessionStore: ObservableObject {
     private var portForwardingState: GuestPortForwardingState?
 
     init(
-        maximumOutputBytes: Int = 4_000_000,
+        maximumOutputBytes: Int = ConsoleOutputState.defaultMaximumBytes,
         maximumMarkerTokenBytes: Int = 200_000
     ) {
         precondition(maximumOutputBytes > 0)
@@ -68,7 +48,7 @@ final class ConsoleSessionStore: ObservableObject {
 
     @discardableResult
     func append(_ data: Data) -> GuestNetworkConsoleUpdate? {
-        appendOutput(data)
+        output.append(data, maximumBytes: maximumOutputBytes)
         guard consumeGuestNetworkMarkers(in: data) else { return nil }
         return GuestNetworkConsoleUpdate(
             guestIPv4Address: guestIPv4Address,
@@ -87,20 +67,7 @@ final class ConsoleSessionStore: ObservableObject {
         rndisIPv4AddressUpdate = nil
         isRNDISRouteReady = nil
         portForwardingState = nil
-        output = ConsoleOutputState(resetSequence: output.resetSequence &+ 1)
-    }
-
-    private func appendOutput(_ data: Data) {
-        var next = output
-        next.data.append(data)
-
-        let discardedByteCount = next.data.count - maximumOutputBytes
-        if discardedByteCount > 0 {
-            next.data.removeFirst(discardedByteCount)
-            next.startOffset += discardedByteCount
-        }
-
-        output = next
+        output.clear()
     }
 
     private func consumeGuestNetworkMarkers(

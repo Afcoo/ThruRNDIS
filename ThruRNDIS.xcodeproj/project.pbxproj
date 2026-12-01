@@ -21,6 +21,7 @@
 		8B000000000000000000000C /* VirtualMachineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B000000000000000000010C /* VirtualMachineView.swift */; };
 		8B000000000000000000000D /* USBDevicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B000000000000000000010D /* USBDevicesView.swift */; };
 		8B000000000000000000000E /* ConsoleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B000000000000000000010E /* ConsoleView.swift */; };
+		9B9B9EC3EE9041F29B81286B /* ScriptOutputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B22362179B94AC7B8C7EE17 /* ScriptOutputView.swift */; };
 		8B0000000000000000000012 /* RuntimeEntitlements.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000000000000000000112 /* RuntimeEntitlements.swift */; };
 		8B0000000000000000000014 /* TextEditingMenuBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0000000000000000000114 /* TextEditingMenuBuilder.swift */; };
 		8E0000000000000000000001 /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = 8E0000000000000000000102 /* SwiftTerm */; };
@@ -32,6 +33,7 @@
 		9A0000000000000000000003 /* USBAttachmentPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000103 /* USBAttachmentPrompt.swift */; };
 		9A0000000000000000000004 /* LaunchAtLoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000104 /* LaunchAtLoginService.swift */; };
 		5BF8601A24BC411E9D4C84D7 /* ConnectionPostScriptService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A10A627C9A4F3FB5B14B9F /* ConnectionPostScriptService.swift */; };
+		EFEC74D874E9485590E3BBD2 /* ScriptOutputTerminal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6295226059264F72B3E547BD /* ScriptOutputTerminal.swift */; };
 		9A0000000000000000000005 /* GeneralView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000105 /* GeneralView.swift */; };
 		9A0000000000000000000006 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000106 /* OnboardingView.swift */; };
 		9A0000000000000000000007 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A0000000000000000000107 /* SettingsWindowController.swift */; };
@@ -45,6 +47,7 @@
 		B10000000000000000000006 /* VMAssetSelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000106 /* VMAssetSelectionStore.swift */; };
 		B10000000000000000000007 /* VMAssetWorkflowCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000107 /* VMAssetWorkflowCoordinator.swift */; };
 		D10000000000000000000001 /* ConsoleSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000101 /* ConsoleSessionStore.swift */; };
+		B74E3C3728824C5B8F148AD4 /* ScriptOutputStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C63C862BC17143D68E3196E8 /* ScriptOutputStore.swift */; };
 		D10000000000000000000002 /* USBSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000102 /* USBSessionStore.swift */; };
 		D10000000000000000000003 /* VMConfigurationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000103 /* VMConfigurationStore.swift */; };
 		D10000000000000000000006 /* VMAssetStorageLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000000000000000000106 /* VMAssetStorageLayout.swift */; };
@@ -55,6 +58,7 @@
 		E20000000000000000000002 /* HeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000102 /* HeaderView.swift */; };
 		E20000000000000000000003 /* CommandBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000103 /* CommandBlock.swift */; };
 		E20000000000000000000004 /* LogTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000104 /* LogTextView.swift */; };
+		13941D1F211B464399711548 /* TerminalOutputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E696F42F92FB4F61B5E256A8 /* TerminalOutputView.swift */; };
 		E20000000000000000000005 /* EventLogGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000105 /* EventLogGroup.swift */; };
 		E20000000000000000000006 /* SettingsStatusLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000106 /* SettingsStatusLabel.swift */; };
 		E20000000000000000000009 /* VMAssetConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20000000000000000000109 /* VMAssetConfigurationView.swift */; };
@@ -64,6 +68,7 @@
 		G10000000000000000000001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = G10000000000000000000101 /* Localizable.xcstrings */; };
 		H10000000000000000000001 /* EventLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = H10000000000000000000101 /* EventLogStore.swift */; };
 		H20000000000000000000001 /* EventLogModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = H20000000000000000000101 /* EventLogModels.swift */; };
+		975D5CB03C154E598E3C8DBB /* ConsoleOutputState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F488C6A62B8D428B8C620174 /* ConsoleOutputState.swift */; };
 		I10000000000000000000001 /* MenuBarCombinedStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = I10000000000000000000101 /* MenuBarCombinedStatus.swift */; };
 		I10000000000000000000003 /* MenuBarStatusDotImageFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = I10000000000000000000103 /* MenuBarStatusDotImageFactory.swift */; };
 		LG1000000000000000000001 /* LegacyDummyEthernetCleanupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = LG1000000000000000000101 /* LegacyDummyEthernetCleanupService.swift */; };
@@ -161,6 +166,7 @@
 		8B000000000000000000010C /* VirtualMachineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualMachineView.swift; sourceTree = "<group>"; };
 		8B000000000000000000010D /* USBDevicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBDevicesView.swift; sourceTree = "<group>"; };
 		8B000000000000000000010E /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
+		1B22362179B94AC7B8C7EE17 /* ScriptOutputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptOutputView.swift; sourceTree = "<group>"; };
 		8B0000000000000000000112 /* RuntimeEntitlements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimeEntitlements.swift; sourceTree = "<group>"; };
 		8B0000000000000000000113 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8B0000000000000000000114 /* TextEditingMenuBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextEditingMenuBuilder.swift; sourceTree = "<group>"; };
@@ -172,6 +178,7 @@
 		9A0000000000000000000103 /* USBAttachmentPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBAttachmentPrompt.swift; sourceTree = "<group>"; };
 		9A0000000000000000000104 /* LaunchAtLoginService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginService.swift; sourceTree = "<group>"; };
 		28A10A627C9A4F3FB5B14B9F /* ConnectionPostScriptService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionPostScriptService.swift; sourceTree = "<group>"; };
+		6295226059264F72B3E547BD /* ScriptOutputTerminal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptOutputTerminal.swift; sourceTree = "<group>"; };
 		9A0000000000000000000105 /* GeneralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralView.swift; sourceTree = "<group>"; };
 		9A0000000000000000000106 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		9A0000000000000000000107 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
@@ -185,6 +192,7 @@
 		B10000000000000000000106 /* VMAssetSelectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMAssetSelectionStore.swift; sourceTree = "<group>"; };
 		B10000000000000000000107 /* VMAssetWorkflowCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMAssetWorkflowCoordinator.swift; sourceTree = "<group>"; };
 		D10000000000000000000101 /* ConsoleSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleSessionStore.swift; sourceTree = "<group>"; };
+		C63C862BC17143D68E3196E8 /* ScriptOutputStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptOutputStore.swift; sourceTree = "<group>"; };
 		D10000000000000000000102 /* USBSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBSessionStore.swift; sourceTree = "<group>"; };
 		D10000000000000000000103 /* VMConfigurationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMConfigurationStore.swift; sourceTree = "<group>"; };
 		D10000000000000000000106 /* VMAssetStorageLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMAssetStorageLayout.swift; sourceTree = "<group>"; };
@@ -196,6 +204,7 @@
 		E20000000000000000000102 /* HeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderView.swift; sourceTree = "<group>"; };
 		E20000000000000000000103 /* CommandBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandBlock.swift; sourceTree = "<group>"; };
 		E20000000000000000000104 /* LogTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogTextView.swift; sourceTree = "<group>"; };
+		E696F42F92FB4F61B5E256A8 /* TerminalOutputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalOutputView.swift; sourceTree = "<group>"; };
 		E20000000000000000000105 /* EventLogGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLogGroup.swift; sourceTree = "<group>"; };
 		E20000000000000000000106 /* SettingsStatusLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStatusLabel.swift; sourceTree = "<group>"; };
 		E20000000000000000000109 /* VMAssetConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VMAssetConfigurationView.swift; sourceTree = "<group>"; };
@@ -207,6 +216,7 @@
 		G10000000000000000000101 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		H10000000000000000000101 /* EventLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLogStore.swift; sourceTree = "<group>"; };
 		H20000000000000000000101 /* EventLogModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventLogModels.swift; sourceTree = "<group>"; };
+		F488C6A62B8D428B8C620174 /* ConsoleOutputState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleOutputState.swift; sourceTree = "<group>"; };
 		I10000000000000000000101 /* MenuBarCombinedStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarCombinedStatus.swift; sourceTree = "<group>"; };
 		I10000000000000000000103 /* MenuBarStatusDotImageFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarStatusDotImageFactory.swift; sourceTree = "<group>"; };
 		LG1000000000000000000101 /* LegacyDummyEthernetCleanupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyDummyEthernetCleanupService.swift; sourceTree = "<group>"; };
@@ -330,6 +340,7 @@
 			isa = PBXGroup;
 			children = (
 				H20000000000000000000101 /* EventLogModels.swift */,
+				F488C6A62B8D428B8C620174 /* ConsoleOutputState.swift */,
 				I10000000000000000000101 /* MenuBarCombinedStatus.swift */,
 				NR1000000000000000000101 /* NetworkRouteModels.swift */,
 				EB5000000000000000000101 /* NetworkRoutePolicy.swift */,
@@ -352,6 +363,7 @@
 				8B0000000000000000000107 /* VMConfigurationFactory.swift */,
 				9A0000000000000000000104 /* LaunchAtLoginService.swift */,
 				28A10A627C9A4F3FB5B14B9F /* ConnectionPostScriptService.swift */,
+				6295226059264F72B3E547BD /* ScriptOutputTerminal.swift */,
 				B10000000000000000000103 /* VMAssetReleaseService.swift */,
 				B10000000000000000000104 /* VMAssetDownloadService.swift */,
 				B10000000000000000000105 /* VMAssetInstallService.swift */,
@@ -369,6 +381,7 @@
 				DE1000000000000000000101 /* AppPreferencesStore.swift */,
 				H10000000000000000000101 /* EventLogStore.swift */,
 				D10000000000000000000101 /* ConsoleSessionStore.swift */,
+				C63C862BC17143D68E3196E8 /* ScriptOutputStore.swift */,
 				D10000000000000000000102 /* USBSessionStore.swift */,
 				D10000000000000000000103 /* VMConfigurationStore.swift */,
 				F20000000000000000000101 /* VideoPlaybackStore.swift */,
@@ -400,6 +413,7 @@
 				E20000000000000000000201 /* SharedViews */,
 				9A0000000000000000000106 /* OnboardingView.swift */,
 				8B000000000000000000010E /* ConsoleView.swift */,
+				1B22362179B94AC7B8C7EE17 /* ScriptOutputView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -475,6 +489,7 @@
 				E20000000000000000000102 /* HeaderView.swift */,
 				E20000000000000000000103 /* CommandBlock.swift */,
 				E20000000000000000000104 /* LogTextView.swift */,
+				E696F42F92FB4F61B5E256A8 /* TerminalOutputView.swift */,
 				E20000000000000000000105 /* EventLogGroup.swift */,
 				E20000000000000000000106 /* SettingsStatusLabel.swift */,
 				NR1000000000000000000108 /* NetworkRouteHelperPermissionView.swift */,
@@ -626,9 +641,11 @@
 				8B0000000000000000000008 /* TetheringStore.swift in Sources */,
 				H10000000000000000000001 /* EventLogStore.swift in Sources */,
 				H20000000000000000000001 /* EventLogModels.swift in Sources */,
+				975D5CB03C154E598E3C8DBB /* ConsoleOutputState.swift in Sources */,
 				I10000000000000000000001 /* MenuBarCombinedStatus.swift in Sources */,
 				I10000000000000000000003 /* MenuBarStatusDotImageFactory.swift in Sources */,
 				D10000000000000000000001 /* ConsoleSessionStore.swift in Sources */,
+				B74E3C3728824C5B8F148AD4 /* ScriptOutputStore.swift in Sources */,
 				D10000000000000000000002 /* USBSessionStore.swift in Sources */,
 				D10000000000000000000003 /* VMConfigurationStore.swift in Sources */,
 				F20000000000000000000001 /* VideoPlaybackStore.swift in Sources */,
@@ -650,6 +667,7 @@
 				9A0000000000000000000003 /* USBAttachmentPrompt.swift in Sources */,
 				9A0000000000000000000004 /* LaunchAtLoginService.swift in Sources */,
 				5BF8601A24BC411E9D4C84D7 /* ConnectionPostScriptService.swift in Sources */,
+				EFEC74D874E9485590E3BBD2 /* ScriptOutputTerminal.swift in Sources */,
 				8B000000000000000000000B /* SettingsView.swift in Sources */,
 				9A0000000000000000000005 /* GeneralView.swift in Sources */,
 				9A0000000000000000000009 /* InfoView.swift in Sources */,
@@ -657,10 +675,12 @@
 				8B000000000000000000000C /* VirtualMachineView.swift in Sources */,
 				8B000000000000000000000D /* USBDevicesView.swift in Sources */,
 				8B000000000000000000000E /* ConsoleView.swift in Sources */,
+				9B9B9EC3EE9041F29B81286B /* ScriptOutputView.swift in Sources */,
 				E20000000000000000000001 /* ReplayableVideoView.swift in Sources */,
 				E20000000000000000000002 /* HeaderView.swift in Sources */,
 				E20000000000000000000003 /* CommandBlock.swift in Sources */,
 				E20000000000000000000004 /* LogTextView.swift in Sources */,
+				13941D1F211B464399711548 /* TerminalOutputView.swift in Sources */,
 				E20000000000000000000005 /* EventLogGroup.swift in Sources */,
 				E20000000000000000000006 /* SettingsStatusLabel.swift in Sources */,
 				E20000000000000000000009 /* VMAssetConfigurationView.swift in Sources */,

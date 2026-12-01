@@ -11,6 +11,8 @@ struct MiscView: View {
     @EnvironmentObject private var networkRoute: NetworkRouteStore
     @EnvironmentObject private var portForwarding: PortForwardingStore
 
+    let openScriptOutput: () -> Void
+
     var body: some View {
         Form {
             Section {
@@ -65,27 +67,34 @@ struct MiscView: View {
             }
 
             Section {
-                Toggle("Enable", isOn: scriptEnabled)
-                    .toggleStyle(.switch)
-                    .accessibilityLabel("Run Script After Connecting")
+                Group {
+                    Toggle("Enable", isOn: scriptEnabled)
+                        .toggleStyle(.switch)
+                        .accessibilityLabel("Run Script After Connecting")
 
-                Picker("Trigger", selection: scriptTrigger) {
-                    Text("When a USB device is attached").tag(ConnectionPostScriptTrigger.usb)
-                    Text("When Network Routing starts").tag(ConnectionPostScriptTrigger.routing)
-                }
-                .pickerStyle(.menu)
-                .disabled(!appPreferences.isConnectionPostScriptEnabled)
+                    Picker("Trigger", selection: scriptTrigger) {
+                        Text("When a USB device is attached").tag(ConnectionPostScriptTrigger.usb)
+                        Text("When Network Routing starts").tag(ConnectionPostScriptTrigger.routing)
+                    }
+                    .pickerStyle(.menu)
+                    .disabled(!appPreferences.isConnectionPostScriptEnabled)
 
-                if appPreferences.isConnectionPostScriptEnabled {
-                    ShellScriptEditor(text: scriptText)
-                        .frame(height: 90)
+                    if appPreferences.isConnectionPostScriptEnabled {
+                        ShellScriptEditor(text: scriptText)
+                            .frame(height: 90)
+                    }
                 }
+                .disabled(!canEditConnectionPostScript)
+
+                Button(action: openScriptOutput) {
+                    Label("View Script Output…", systemImage: "terminal")
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
             } header: {
                 Text("Run Script After Connecting")
             } footer: {
                 Text("The script runs on this Mac as your user using /bin/sh.")
             }
-            .disabled(!canEditConnectionPostScript)
         }
         .onAppear { networkRoute.refresh() }
     }

@@ -108,6 +108,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var menuBarController: MenuBarController?
     private var settingsWindowController: SettingsWindowController?
     private var consoleWindowController: ConsoleWindowController?
+    private var scriptOutputWindowController: ConsoleWindowController?
     private var onboardingWindowController: OnboardingWindowController?
     private var onboardingPresentationID: UUID?
     private var cancellables: Set<AnyCancellable> = []
@@ -254,6 +255,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 openConsole: { [weak self] in
                     self?.showConsoleWindow()
                 },
+                openScriptOutput: { [weak self] in
+                    self?.showScriptOutputWindow()
+                },
                 resetAndQuit: { [weak self] in
                     self?.resetAppSettingsAndQuit()
                 }
@@ -269,6 +273,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         consoleWindowController?.show()
+    }
+
+    private func showScriptOutputWindow() {
+        if scriptOutputWindowController == nil {
+            scriptOutputWindowController = ConsoleWindowController(connectionPostScripts: connectionPostScripts) { [weak self] in
+                self?.scriptOutputWindowController = nil
+            }
+        }
+        scriptOutputWindowController?.show()
     }
 
     private func updateNetworkHelperIfNeeded() {
@@ -326,6 +339,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             self.consoleWindowController?.window?.setFrameAutosaveName("")
             NSWindow.removeFrame(usingName: ConsoleWindowController.frameAutosaveName)
+            self.scriptOutputWindowController?.window?.setFrameAutosaveName("")
+            NSWindow.removeFrame(usingName: ConsoleWindowController.scriptOutputFrameAutosaveName)
             await self.prepareApplicationServicesForTermination()
             self.isPreparedToQuitAfterSettingsChange = true
             self.isQuittingAfterSettingsChange = false
