@@ -287,7 +287,7 @@ final class TetheringStore: ObservableObject {
         acceptsNewWork && vmCoordinator.canSendConsoleInput
     }
 
-    var canAttachSelectedAccessory: Bool {
+    func canAttachAccessory(id accessoryID: UInt64?) -> Bool {
         guard acceptsNewWork,
               !isOnboardingPresented,
               !isVMStopPreparationInProgress,
@@ -297,19 +297,19 @@ final class TetheringStore: ObservableObject {
               !assetProvider.isBusy,
               !workflowCoordinator.hasPendingAttachment,
               !workflowCoordinator.attachmentRequiresVMStopRetry,
-              let selectedAccessoryID,
-              selectedAccessoryID != attachedAccessoryID else {
+              let accessoryID,
+              accessoryID != attachedAccessoryID else {
             return false
         }
 
         if attachedAccessoryID != nil {
-            return canReplaceAttachedAccessory(with: selectedAccessoryID)
+            return canReplaceAttachedAccessory(with: accessoryID)
         }
 
         guard vmSessionAccessoryID == nil else {
             return false
         }
-        return usbCoordinator.canRequestAttachment(for: selectedAccessoryID)
+        return usbCoordinator.canRequestAttachment(for: accessoryID)
     }
 
     var canDetachAccessory: Bool {
@@ -713,15 +713,6 @@ final class TetheringStore: ObservableObject {
                 with: accessoryID
             )
         )
-    }
-
-    func requestAttachSelectedAccessory() {
-        guard acceptsNewWork else { return }
-        guard let selectedAccessoryID else {
-            statusMessage = String(localized: "Select a USB accessory.")
-            return
-        }
-        requestAttachAccessory(id: selectedAccessoryID)
     }
 
     func selectAccessory(id: UInt64?) {
