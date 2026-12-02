@@ -222,7 +222,7 @@ struct OnboardingView: View {
             unavailableText: "Device connection video unavailable",
             replayAccessibilityLabel: "Replay device connection video"
         )
-        .frame(width: 400, height: 400 * 410 / 620)
+        .frame(width: 450, height: 450 * 480 / 760)
         .background(.black)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay {
