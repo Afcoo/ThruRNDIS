@@ -12,28 +12,25 @@
 
 ## Validation
 
-<!-- Check every applicable item. Explain any item that is intentionally not applicable. -->
+<!-- When checking app launch, ./script/build_and_run.sh --verify builds unsigned Debug, opens the app, and checks for its process. -->
+<!-- For signing, entitlement, or helper changes, report the signed Runtime build and installation result from ./script/build_and_install.sh. Use the signed app for USB passthrough and VM boot checks. -->
+<!-- For routing changes, separately report what you observed with a real USB RNDIS device during Network Service activation, IPv4 traffic over VZNAT, and cleanup after stop or disconnect. -->
 
-- [ ] `./script/build_and_run.sh --verify`
-- [ ] Checks run and unverified runtime paths are documented
-- [ ] Signed Runtime validation with `./script/build_and_install.sh`
-- [ ] Real USB/VZNAT route validation
-- [ ] Not applicable; explanation:
+- **Checks run and results** <!-- Give the commands or manual steps and what you observed. -->
+- **Relevant checks skipped and why** <!-- Identify any affected behavior that still needs verification. -->
 
 ## User-facing impact
 
-<!-- Attach UI screenshots directly to the PR using GitHub's file upload. Note any documentation or release-note impact. -->
+<!-- Describe user-facing or operational changes and link the updated documentation or release notes. Attach screenshots for visible UI changes directly to the PR using GitHub's file upload. -->
 
 ## Security and architecture
 
 <!-- Describe changes to USB, VM lifecycle, VZNAT host routes, the privileged helper, VM Assets, signing, security, or privacy. Write "None" when there is no impact. -->
+<!-- For guest or VM Asset changes, link any companion work on guest scripts or asset build tooling in Afcoo/ThruRNDIS_VM_Assets. -->
 
 ## Checklist
 
-- [ ] The pull request has one focused purpose.
-- [ ] The title follows Conventional Commits, for example `fix(usb): serialize detach handling`.
-- [ ] Behavior changes include appropriate build or runtime validation, with unavailable paths explained.
-- [ ] User-facing behavior and operational changes are documented.
-- [ ] New, moved, renamed, or deleted Swift files are reflected in Xcode groups, target membership, and build phases.
+<!-- Omit the Xcode item unless this PR adds, moves, renames, or deletes Swift files. -->
+
 - [ ] No credentials, provisioning profiles, personal signing values, or local build artifacts are included.
-- [ ] Guest VM scripts and VM Asset build tooling remain in `Afcoo/ThruRNDIS_VM_Assets`.
+- [ ] Xcode groups, target membership, and build phases reflect the Swift file changes.
