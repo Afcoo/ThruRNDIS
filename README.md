@@ -59,11 +59,13 @@ brew install --cask afcoo/tap/thrurndis
 
 - **TCP/UDP Port Forwarding**
 
-  In **Settings → Misc**, enable port forwarding and specify the ports. When you enable this feature, it forwards TCP/UDP traffic arriving through the RNDIS device on a specified port to the same port on your Mac and forwards traffic your Mac sends to a port at the VM gateway address to the same port on the RNDIS device.
+  In **Settings → Misc**, enable port forwarding and specify the ports. When you enable this feature, it forwards TCP/UDP traffic arriving through the RNDIS device on a specified port to the same port on your Mac and sends your Mac's replies back to the original sender's IP address and port.
 
   ```text
   Mac service ↔ ThruRNDIS network ↔ VZNAT bridge ↔ VM usb0 ↔ RNDIS device
   ```
+
+  *A future update is planned to add forwarding from a VM gateway port to the same port on the RNDIS device for new connections initiated by your Mac.*
 
 - **Run a Script After Connecting**
 
