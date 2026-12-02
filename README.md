@@ -49,14 +49,27 @@ brew install --cask afcoo/tap/thrurndis
 
    ![Passing a USB device to ThruRNDIS from Virtual Machine Accessories](./images/accessory-access-onboarding.gif)
 
-3. **(Optional) IPv4 routing and port forwarding.** To keep your current default route and DNS, choose **Settings → Network Routing → Selected subnets only** while routing is stopped. Enter IPv4 networks separated by commas, such as `10.10.0.0/24, 172.16.1.0/24`. The default mode uses the guest as router and DNS. Configure TCP/UDP port forwarding in **Settings → Misc** before connecting the device.
-4. **(Optional) Run a script after connecting.** In **Settings → Misc → Run Script After Connecting**, enable the script, choose USB attachment or Network Routing startup, and enter your shell commands. The script runs on your Mac under your user account with `/bin/sh`. Its process group stops when the selected connection ends. Open **View Script Output…** to follow standard output and errors live. The app keeps the most recent 4 MB of the latest run in memory.
-5. **Confirm the USB device connection:** Approve the connection in the USB device connection pop-up.
+3. **Confirm the USB device connection:** Approve the connection in the USB device connection pop-up. You can also select and connect the device via Menu bar icon → Attach USB or Settings → USB Devices.
+
+## Optional Features
+
+- **IPv4 Routing for Selected Subnets Only**
+
+  In **Settings → Network Routing → IPv4 routing mode**, select **Selected subnets only**. Only traffic to the configured IPv4 subnets goes through ThruRNDIS.
+
+- **TCP/UDP Port Forwarding**
+
+  In **Settings → Misc**, enable port forwarding and specify the ports. When you enable this feature, it forwards TCP/UDP traffic arriving through the RNDIS device on a specified port to the same port on your Mac and forwards traffic your Mac sends to a port at the VM gateway address to the same port on the RNDIS device.
+
+  ```text
+  Mac service ↔ ThruRNDIS network ↔ VZNAT bridge ↔ VM usb0 ↔ RNDIS device
+  ```
+
+- **Run a Script After Connecting**
+
+  In **Settings → Misc**, enable **Run Script After Connecting** and enter the shell commands to run after ThruRNDIS connects. Choose whether to run the script when a USB device connects or when Network Routing starts. The script runs on your Mac under your user account with `/bin/sh`.
 
 ## How It Works
-
-> [!WARNING]
-> ThruRNDIS 0.4.0+ does not use WireGuard.
 
 ```text
 [macOS]
@@ -83,28 +96,6 @@ ThruRNDIS runs a lightweight Linux VM and passes the RNDIS device connected to m
 ThruRNDIS's Network Helper configures an Ethernet Bond and feth pair and attaches the feth peer to the VM's VZNAT bridge so that macOS IPv4 traffic is routed through the VM. The VM forwards this traffic and applies NAT masquerade before sending it through the USB RNDIS interface.
 
 TCP/UDP port forwarding is handled by nftables DNAT/SNAT rules in the Linux VM, which forward matching RNDIS traffic to macOS without changing the destination port.
-
-<details>
-<summary><em>(Legacy) Before v0.4.0</em></summary>
-
-```text
-ThruRNDIS WireGuard Network System Extension
--> VZNAT guest endpoint UDP/<ListenPort>
--> Linux VM wg0
--> nftables masquerade
--> Linux VM usb0
--> RNDIS USB tethering device
-```
-
-*Reference: [`Virtualization Framework: VZUSBPassthroughDevice`](https://developer.apple.com/documentation/virtualization/vzusbpassthroughdevice)*
-
-ThruRNDIS runs a lightweight Linux VM and passes the RNDIS device connected to macOS through to the VM using USB passthrough.
-
-macOS and the VM are connected by a WireGuard tunnel over VZNAT, and the VM forwards macOS traffic received through WireGuard to the recognized RNDIS device.
-
-ThruRNDIS uses a [modified `wireguard-apple` fork](https://github.com/Afcoo/wireguard-apple/tree/thrurndis-vznat-bind) to establish the WireGuard tunnel over VZNAT.
-
-</details>
 
 ## License
 

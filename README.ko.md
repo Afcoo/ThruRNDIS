@@ -49,16 +49,27 @@ brew install --cask afcoo/tap/thrurndis
 
    ![가상 머신 액세서리에서 USB 장치를 ThruRNDIS로 전달하는 과정](./images/accessory-access-onboarding.gif)
 
-3. **(선택 사항) IPv4 라우팅과 포트 포워딩.** 기존 기본 경로와 DNS를 유지하려면 라우팅이 중지된 상태에서 **설정 → 네트워크 라우팅 → 지정 대역만**을 선택합니다. IPv4 네트워크는 `10.10.0.0/24, 172.16.1.0/24`처럼 쉼표로 구분합니다. 기본 경로 모드에서는 게스트를 라우터와 DNS로 사용합니다. TCP/UDP 포트 포워딩은 기기를 연결하기 전에 **설정 → 기타 기능**에서 설정합니다.
+3. **USB 기기 연결 확인:** USB 기기 연결 팝업에서 연결을 승인합니다. 메뉴 막대 아이콘 → USB 연결이나 설정 → USB 기기에서도 기기를 선택하여 연결할 수 있습니다.
 
-4. **(선택 사항) 연결 후 스크립트 실행.** **설정 → 기타 기능 → 연결 후 스크립트 실행**을 켜고, 실행 시점으로 USB 장치 연결 또는 네트워크 라우팅 시작을 선택한 뒤 셸 명령을 입력합니다. 스크립트는 이 Mac에서 사용자 권한으로 `/bin/sh`를 통해 실행되며, 선택한 연결이 끝나면 스크립트의 프로세스 그룹도 종료됩니다. **스크립트 출력 보기…**를 열면 표준 출력과 오류를 실시간으로 확인할 수 있습니다. 가장 최근 실행의 출력은 메모리에 최대 4MB까지 보관됩니다.
+## 선택 기능
 
-5. **USB 기기 연결 확인:** USB 기기 연결 팝업에서 연결을 승인합니다.
+- **IPv4 지정 대역만 라우팅**
+
+  **설정 → 네트워크 라우팅 → IPv4 라우팅 모드**에서 **지정 대역만**을 선택하세요. 설정한 IPv4 대역만 ThruRNDIS를 경유합니다.
+
+- **TCP/UDP 포트 포워딩**
+
+  **설정 → 기타 기능**에서 포트포워딩을 활성화하고 포트를 지정하세요. 이 기능을 활성화하면 RNDIS 장치를 통해 지정 포트로 들어온 TCP/UDP 트래픽을 Mac의 같은 포트로 전달하며, Mac에서 VM 게이트웨이 주소의 포트로 보낸 트래픽을 RNDIS 장치의 같은 포트로 전달합니다.
+
+  ```text
+  Mac 서비스 ↔ ThruRNDIS 네트워크 ↔ VZNAT 브리지 ↔ VM usb0 ↔ RNDIS 장치
+  ```
+
+- **연결 후 스크립트 실행**
+
+  **설정 → 기타 기능**에서 **연결 후 스크립트 실행**을 활성화하고, ThruRNDIS 연결 후 실행시킬 셀 명령을 입력하세요. 실행시점은 USB 장치가 연결될 때 또는 네트워크 라우팅이 시작될 때로 고를 수 있습니다. 스크립트는 이 Mac에서 사용자 권한으로 `/bin/sh`를 통해 실행됩니다.
 
 ## 작동 원리
-
-> [!WARNING]
-> 0.4.0 버전 이상부터는 WireGuard 연결을 사용하지 않습니다.
 
 ```text
 [macOS]
@@ -85,28 +96,6 @@ ThruRNDIS는 경량 Linux VM을 실행하고 macOS에 연결된 RNDIS 장치를 
 ThruRNDIS의 네트워크 헬퍼는 Ethernet Bond와 feth pair를 구성하고 feth peer를 VM의 VZNAT bridge에 연결하여 macOS의 IPv4 트래픽이 VM으로 라우팅되도록 합니다. VM은 이 트래픽을 전달하고 NAT masquerade를 적용해 USB RNDIS 인터페이스로 내보냅니다.
 
 TCP/UDP 포트 포워딩은 Linux VM의 nftables DNAT/SNAT 규칙으로 처리하며, 일치하는 RNDIS 트래픽을 목적지 포트 변경 없이 macOS로 전달합니다.
-
-<details>
-<summary><em>(Legacy) 버전 v0.4.0 이전</em></summary>
-
-```text
-ThruRNDIS WireGuard Network System Extension
--> VZNAT guest endpoint UDP/<ListenPort>
--> Linux VM wg0
--> nftables masquerade
--> Linux VM usb0
--> RNDIS USB tethering device
-```
-
-*참조: [`Virtualization Framework: VZUSBPassthroughDevice`](https://developer.apple.com/documentation/virtualization/vzusbpassthroughdevice)*
-
-ThruRNDIS는 경량 Linux VM을 실행하고 macOS에 연결된 RNDIS 장치를 USB passthrough로 VM에 전달합니다.
-
-macOS와 VM은 VZNAT을 통해 WireGuard 터널로 연결되며, VM은 WireGuard를 통해 전달된 macOS의 트래픽을 인식된 RNDIS 장치에 전달합니다.
-
-ThruRNDIS는 VZNAT을 통한 WireGuard 터널 연결을 위해 [`변형된 wireguard-apple 포크`](https://github.com/Afcoo/wireguard-apple/tree/thrurndis-vznat-bind)를 사용합니다.
-
-</details>
 
 ## 라이선스
 
