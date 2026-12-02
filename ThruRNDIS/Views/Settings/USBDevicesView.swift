@@ -63,9 +63,9 @@ struct USBDevicesView: View {
                     Spacer()
 
                     Button("Attach") {
-                        requestSelectedAccessoryAttachment()
+                        requestAccessoryAttachment(id: usbSession.selectedAccessoryID)
                     }
-                    .disabled(!store.canAttachSelectedAccessory)
+                    .disabled(!store.canAttachAccessory(id: usbSession.selectedAccessoryID))
 
                     Button("Detach") {
                         store.detachAccessory()
@@ -141,6 +141,16 @@ struct USBDevicesView: View {
                     }
                     .width(100)
                 }
+                .contextMenu(forSelectionType: USBAccessoryRecord.ID.self) { _ in
+                } primaryAction: { accessoryIDs in
+                    guard let accessoryID = accessoryIDs.first else { return }
+
+                    if accessoryID == usbSession.attachedAccessoryID {
+                        store.detachAccessory()
+                    } else {
+                        requestAccessoryAttachment(id: accessoryID)
+                    }
+                }
                 .frame(height: 180)
             }
         }
@@ -160,21 +170,19 @@ struct USBDevicesView: View {
         }
     }
 
-    private func requestSelectedAccessoryAttachment() {
-        guard let selectedAccessoryID = usbSession.selectedAccessoryID else {
-            store.requestAttachSelectedAccessory()
+    private func requestAccessoryAttachment(id accessoryID: UInt64?) {
+        guard let accessoryID, store.canAttachAccessory(id: accessoryID) else {
             return
         }
 
-        if let attachedAccessoryID = usbSession.attachedAccessoryID,
-           attachedAccessoryID != selectedAccessoryID {
+        if usbSession.attachedAccessoryID != nil {
             replacementConfirmation = USBAccessoryReplacementConfirmation(
-                replacementAccessoryID: selectedAccessoryID
+                replacementAccessoryID: accessoryID
             )
             return
         }
 
-        store.requestAttachSelectedAccessory()
+        store.requestAttachAccessory(id: accessoryID)
     }
 
     private var displayedAccessories: [USBAccessoryRecord] {
